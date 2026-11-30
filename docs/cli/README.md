@@ -52,3 +52,32 @@ and gates on pull requests, and [approved export](../approved-export.md).
 
 Treat any nonzero code as a failure in automation; parser errors exit `1`
 rather than `2` and fail closed.
+
+## Output
+
+Commands that follow the shared output conventions (currently
+[`scan`](scan.md), [`gate`](gate.md), [`propose`](propose.md) and
+[`init`](init.md); other commands are being moved to them) print:
+
+1. **One result line first**: what the command did, for example
+   `Scanned acme-support (42 tracked files)`.
+2. **A short summary**: the approval position in plain words and the counts
+   the graph holds. A scan is a draft; only Trust's approval in git changes
+   the position.
+3. **One numbered `Next steps` list** of at most three steps. An approved
+   graph has none.
+4. **Detail behind `--verbose`**: full lists, the fix for every item and
+   fingerprints. Without it, lists stop at five items and say how many more
+   there are.
+
+Results go to standard output. Progress, warnings and errors go to standard
+error. An error states what failed and why and, when the fix is known, adds a
+`Fix:` line.
+
+Paths are relative to the repository root and use forward slashes.
+
+Colour and typographic symbols (such as the em dash) appear only when
+standard output is a terminal and `NO_COLOR` is unset (and `TERM` is not
+`dumb`). Redirected or piped output has no colour and uses ASCII punctuation,
+so logs and scripts see stable text. The wording is for people: scripts should read
+`trust/card.json`, the SARIF file or the exit code rather than parse it.

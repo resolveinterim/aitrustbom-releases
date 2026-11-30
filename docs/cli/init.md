@@ -3,7 +3,7 @@
 ## Synopsis
 
 ```text
-trustbom init [--dry-run] [--interactive] [--portfolio] [--upgrade]
+trustbom init [--dry-run] [--interactive] [--portfolio] [--upgrade] [--verbose]
 ```
 
 ## Purpose
@@ -177,9 +177,9 @@ Free. `init` never checks a license, prompts or contacts the license service.
 ## Example
 
 In a repository with one commit, preview and then write the scaffolding. The
-output below is from a development build with
-`TRUSTBOM_ACTION_VERSION=1.0.0` set (a development build cannot pin the Action
-to itself); a released build needs no variable.
+output below is from a development build with `TRUSTBOM_ACTION_VERSION` set
+to a published version (a development build cannot pin the Action to itself);
+a released build needs no variable.
 
 ```powershell
 trustbom init --dry-run
@@ -187,27 +187,22 @@ trustbom init
 ```
 
 ```text
-Initialization plan for <repository>:
-  create: trust/system.yml
-  create: trust/manual.yml
-  create: trust/approvals.yml
-  create: .github/CODEOWNERS
-  create: .github/rulesets/trustbom.json
-  create: .github/workflows/ai-trustbom.yml
-  create: .github/actions/trustbom/action.yml
-  create: .github/actions/trustbom/install/action.yml
-  create: .gitignore
-Dry run complete; no files were created.
+Dry run: would create 9 files, would preserve 0 existing files (no files written)
+Run with --verbose to list each file.
 ```
 
-The second command prints the same plan, then:
+The second command prints:
 
 ```text
-Created 9 file(s); preserved 0 existing file(s).
-Next: review the generated files, replace CODEOWNERS examples, commit them, then run `trustbom scan` and `trustbom gate`.
-Approval protection: .github/rulesets/trustbom.json holds the ruleset. A repository admin applies it with `trustbom github-rules apply`, or imports it in GitHub (Settings > Rules > Rulesets > Import a ruleset). Until then approvals are advisory.
+Initialized AI TrustBOM: created 9 files, preserved 0 existing files
+Run with --verbose to list each file.
+Next steps
+  1. Review the generated files and replace the CODEOWNERS examples
+  2. Commit them, then run trustbom scan and trustbom gate
+  3. Have a repository admin run trustbom github-rules apply to enforce approval review (.github/rulesets/trustbom.json); until then approvals are advisory
 ```
 
+`--verbose` lists each file as `create:`, `preserve:` or `append:`.
 Exit code `0` for both.
 
 ## Common errors

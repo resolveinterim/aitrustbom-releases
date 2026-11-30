@@ -18,16 +18,14 @@ the customer can check that nothing was changed after Trust approved it.
    Output:
 
    ```text
-   Publishing 1 system page(s) to export/site/ (approved).
-   The static trust page will expose:
-     export/site/index.html, export/site/verify.html, export/site/index.pdf
-     downloads: export/site/downloads/abingdon-taxi-solutions/card.json, trustbom.cdx.json, questionnaire.yml
-   Exposes 3 evidence download file(s) across 1 system(s).
-   export/site/manifest.json lists the SHA-256 of every file; buyers run 'trustbom verify export/site' offline.
-   Includes export/answers.csv as user-provided answers (as supplied, not graph-approved); review before sending.
-   Wrote <repo>/export/site/index.html
-   Wrote <repo>/export/site/index.pdf
-   Status: approved
+   Published approved trust page for abingdon-taxi-solutions to export/site/ (1 system)
+     Approved
+     Exposes 3 evidence download files across 1 system.
+     Includes export/answers.csv as user-provided answers (as supplied, not graph-approved); review before sending.
+     Wrote export/site/ (index.html, index.pdf)
+   Run with --verbose to list every exposed file.
+   Next steps
+     1. Buyers can check the site offline: trustbom verify export/site
    ```
 
    Open `export/site/index.html` in a browser. It shows the approved record,
@@ -51,15 +49,21 @@ the customer can check that nothing was changed after Trust approved it.
    Output:
 
    ```text
-   Verified 6 file(s) plus manifest.json across 1 system(s) against manifest.json.
-   Pack verification: OK
+   Pack verified: 6 files plus manifest.json across 1 system match manifest.json
    ```
 
    The six files are `index.html`, `verify.html`, `index.pdf` and the three
    downloads; your answers are inside `index.html`. Change any file in
    `export/site/` and run it again: it reports
-   `Pack verification: FAILED` and names the modified file. Run
-   `trustbom publish` again to rebuild the site.
+   `Pack verification failed` and names the modified file:
+
+   ```text
+   Pack verification failed: 1 problem found.
+     - modified: index.html
+     Fix: do not use this pack; ask the sender for a fresh one.
+   ```
+
+   It exits `2`. Run `trustbom publish` again to rebuild the site.
 
 3. **Verify against the repository.** With access to the repository, `--repo`
    also checks that the published record is the one approved on `main`:
@@ -73,9 +77,8 @@ the customer can check that nothing was changed after Trust approved it.
    Output:
 
    ```text
-   Verified 6 file(s) plus manifest.json across 1 system(s) against manifest.json.
-   Repository check passed: approved fingerprints and approved graph commits match the default-branch approvals.
-   Pack verification: OK
+   Pack verified: 6 files plus manifest.json across 1 system match manifest.json
+     Repository check passed: approved fingerprints and approved graph commits match the default-branch approvals.
    ```
 
 ## What you now have

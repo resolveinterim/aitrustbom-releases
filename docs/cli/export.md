@@ -66,25 +66,23 @@ trustbom export --format cyclonedx
 
 ## Example
 
-An internal draft of the current branch (real output from a repository whose
-graph is approved on `main`; `<repository>` is the absolute path):
+An internal draft of the current branch (output form; the fingerprint is the
+first 12 characters of the graph SHA-256):
 
 ```powershell
 trustbom export --draft
 ```
 
 ```text
-Wrote <repository>\export\card.md
-Wrote <repository>\export\questionnaire.yml
-Draft graph fingerprint: 42ff94542d78
-Full fingerprint: 42ff94542d7806435413a1de532e05b98f5cf7c5cdc150fd58d059c41902ac1f
-Status: internal draft - unapproved - not for customer use
+Exported draft graph 42ff94542d78 to export/ (card.md, questionnaire.yml)
+  Internal draft - unapproved - not for customer use
 ```
 
-Exit code `0`. The approved form, `trustbom export`, checks the license first.
-Without a usable license it writes nothing, prints `license-<id>: <message>`
-on standard error and exits `4`; with one it writes the three files above and
-labels the card `approved`.
+Exit code `0`. Add `--verbose` to print the full fingerprint. The approved
+form, `trustbom export`, checks the license first. Without a usable license it
+writes nothing, prints `license-<id>: <message>` on standard error and exits
+`4`; with one it writes the files, labels the card `approved`, prints the license line and ends with
+`Next steps` pointing at `trustbom verify export`.
 
 ## Common errors
 

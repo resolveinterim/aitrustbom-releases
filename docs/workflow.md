@@ -41,7 +41,7 @@ AI TrustBOM reads files tracked in Git. It does not run your code, read
 your source code's syntax or watch network traffic.
 
 - **It can see** AI SDKs and frameworks in manifests and lockfiles (Python,
-  JavaScript/TypeScript, .NET, Java/Kotlin and Go), model IDs and provider
+  JavaScript/TypeScript, .NET, Java/Kotlin, Go and Rust), model IDs and provider
   endpoints in allowlisted configuration files such as `config/models.yaml`
   and `.env.example`, MCP server configuration, and evaluation workflows.
   Each detected item cites the file and line it came from.

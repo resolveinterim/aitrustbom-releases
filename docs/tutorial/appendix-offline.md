@@ -61,14 +61,19 @@ trustbom gate
 After page 4 it prints:
 
 ```text
-AI TrustBOM gate: bootstrap required
-Status: Not approved — Ready for sign-off
-Next: Run 'trustbom propose' to ask Trust to sign off.
+Gate failed
+Not approved - Ready for sign-off
+The gate is blocked because this repository has no approved version yet.
+  2 models, 0 tools, 0 MCP servers
+  0 findings
+Next steps
+  1. Run 'trustbom propose' to ask Trust to sign off
 ```
 
 `gate` exits `3` until the proposal on page 5, then prints
-`AI TrustBOM gate: passed` and `Status: Proposed, not approved`, and exits
-`0`. `trustbom gate --verbose` adds the detail the comment shows. Locally
+`Gate passed` and `Proposed, not approved`, and exits
+`0`. `trustbom gate --verbose` adds the detail the comment shows, including the
+full fingerprint. Locally
 there is no stale-card item: the scan you just ran brought
 `trust/card.json` up to date.
 ### Merge as Trust
@@ -87,7 +92,7 @@ git rev-parse main refs/remotes/origin/main
 
 The last command prints the same commit id twice. Then run `trustbom scan`
 as on page 6; the scan leaves `trust/card.json` unchanged and reports
-`Status: Approved`.
+`Approved`.
 
 If an approved command says `Git cannot prove the default branch`, run
 `git remote set-head origin main` and try again.

@@ -17,7 +17,7 @@ trustbom --version
 ```
 
 This prints the build identity without a banner, for example
-`1.0.0+build-0042`. Running `trustbom` with no arguments, or asking for help,
+`<version>+build-<nnnn>`. Running `trustbom` with no arguments, or asking for help,
 prints one identity line before the normal output; add `--no-logo` (before or
 after the command) to suppress it in automation. Generated artifacts never
 include the line. The `tbom` command is a short alias that runs `trustbom`.
@@ -43,7 +43,7 @@ To serve a release internally, copy its files to an HTTPS location you control
 and pass that location as the base URL:
 
 ```sh
-sh install.sh --base-url https://mirror.example.com/trustbom/v1.0.0
+sh install.sh --base-url https://mirror.example.com/trustbom/v<version>
 ```
 
 `--base-url` (`-BaseUrl` on Windows) downloads the matching archive and

@@ -3,7 +3,7 @@
 ## Synopsis
 
 ```text
-trustbom scan [--out <dir>] [--path <glob>] [--portfolio]
+trustbom scan [--out <dir>] [--path <glob>] [--portfolio] [--verbose]
 ```
 
 ## Purpose
@@ -22,18 +22,26 @@ them to each pull-request run instead.
 
 When the new graph differs from the existing `card.json` only in `commit`,
 `scanned_at` and `cli_version`, the scan leaves `card.json` untouched and
-prints `No changes detected; trust/card.json is up to date.` in place of its
-`Wrote` line, so a rescan after an unrelated commit leaves `git status` clean.
+leaves `card.json` out of its `Wrote` line and prints
+`No changes detected; trust/card.json is up to date.`, so a rescan after an
+unrelated commit leaves `git status` clean.
 Those three fields therefore record the last graph change, not the last scan;
 the fingerprint excludes them either way. Any other difference, a missing or
 unreadable `card.json`, or a `--path` scan rewrites it. The three derived files
 are always rewritten. `scan --portfolio` applies the same rule to each system.
 
-The command prints the path of each file it wrote, a one-line summary and the
-approval status (see below): the headline, each blocker with a `Next:` line
-naming its fix, and one next step. Do not copy a fingerprint into an approval by
-hand; [`trustbom propose`](propose.md) writes the proposal. Findings never fail
-the scan itself: only the [gate](gate.md) enforces policy.
+The command follows the [CLI output conventions](README.md#output). It prints
+a `Scanned` result line, the approval position (see below), the model, tool,
+MCP server and finding counts, what blocks a proposal (`To resolve`), the
+directory and files it wrote, and one numbered `Next steps` list of at most
+three steps. Before [`trustbom init`](init.md) (default `trust/` output and no
+`trust/approvals.yml`), the position reads `Draft - not approved`, and the scan
+lists what it detected with the file and line it came from; package-only,
+framework and suspected signals keep those labels. `--verbose` lists every
+detected item and blocker with its fix and prints the graph fingerprint. Do not
+copy a fingerprint into an approval by hand; [`trustbom propose`](propose.md)
+writes the proposal. Findings never fail the scan itself: only the
+[gate](gate.md) enforces policy.
 
 ### Approval status in `card.md`
 
@@ -68,18 +76,29 @@ it in approved exports. Detector pack names and versions are shown but are
 outside `graph_sha`, so upgrading the CLI does not by itself require
 re-approval; only a changed ecosystem, exclusion or detected row does.
 
-Shipped detector packs cover Python, JavaScript/TypeScript, .NET,
+Shipped detector packs cover Python (`requirements.txt`, `pyproject.toml`,
+`uv.lock`, `poetry.lock`, `Pipfile.lock`), JavaScript/TypeScript, .NET
+(`*.csproj`, `packages.lock.json`, and `Directory.Packages.props` versions for
+packages a project references),
 Java/Kotlin (Maven `pom.xml`, Gradle `build.gradle`, `build.gradle.kts` and
-`gradle.lockfile`) and Go (`go.mod`, `go.sum`), plus provider HTTP endpoints.
-Ruby, PHP and Rust manifests are still listed in the coverage statement as
-recognised ecosystems **without** detector support. Orchestration frameworks
-(LangChain, LlamaIndex, Semantic Kernel, the Vercel AI SDK, Spring AI and
-LangChain4j) are detected as frameworks; a framework alone never invents a
-provider or a model.
+`gradle.lockfile`), Go (`go.mod`, `go.sum`) and Rust (`Cargo.toml`,
+`Cargo.lock`), plus provider HTTP endpoints. Ruby and PHP manifests are still
+listed in the coverage statement as recognised ecosystems **without**
+detector support. Orchestration and agent frameworks and MCP SDKs (for
+example LangChain, LangGraph, LlamaIndex, Semantic Kernel, the Vercel AI SDK,
+CrewAI, AutoGen, Mastra, LangChain4j and Rig) raise one informational
+i-framework-detected finding per package, with every lockfile that names it
+as evidence. A framework alone never invents a provider, model, tool or MCP
+server, so 
+o-models-detected still applies; declare the provider and model
+it uses under models: in 	rust/manual.yml. The finding is info, below the
+default --fail-on medium, so it does not block the gate.
 
 Dependencies that typically process your data outside the model call:
-Pinecone, pgvector, Weaviate, Qdrant, LangSmith, Langfuse and Helicone,
-raise a medium `data-processor-undeclared` finding naming the party. The
+vector stores and search services (Pinecone, pgvector, Weaviate, Qdrant,
+Chroma, Milvus, LanceDB, Redis, MongoDB Atlas, Elasticsearch and OpenSearch)
+and observability services (LangSmith, Langfuse, Helicone, Braintrust and
+Arize), raise a medium `data-processor-undeclared` finding naming the party. The
 scanner never creates a subprocessor row from a dependency: declare the party
 in `trust/subprocessors.yml` (or waive the finding) and the declared row, with
 its DPA evidence, resolves it exactly like `subprocessor-undeclared`.
@@ -91,10 +110,40 @@ its DPA evidence, resolves it exactly like `subprocessor-undeclared`.
 | `--out <dir>` | Repository-relative directory for generated artifacts (default `trust`). |
 | `--path <glob>` | Repository-relative glob limiting the tracked-file inventory; useful in a monorepo where only one application should be covered. |
 | `--portfolio` | Scan each system declared in `trust/portfolio.yml`. |
+| `--verbose` | Also list every detected item and blocker with its fix, and print the graph fingerprint. |
 
 ```powershell
 trustbom scan --out trust --path "apps/service/**"
 ```
+
+### Test directories are not read for models
+
+Files under a directory named `test`, `tests`, `__tests__`, `testdata`,
+`cassettes` or `fixtures` (any depth, any case; the whole directory name, so
+`contest/` or `latest/` still count) are not read for model IDs, regions,
+endpoints or `provider-endpoint-suspected` findings, because recorded
+responses and test data are not evidence of what the product uses. Package
+detection, MCP configuration, evaluation gates and the other findings still
+read those files. Declare a model used only from such a directory in
+`trust/manual.yml`. This is listed under the coverage statement's method
+limits.
+
+### Malformed tracked inputs
+
+A tracked manifest, lockfile, project file or MCP configuration that cannot be
+parsed (invalid XML, JSON or TOML, including a zero-byte project file) raises
+one `input-unparseable` finding of severity `error`, citing the path (and the
+parser's line when it gives one), instead of failing the scan. The message
+names the file and format but not the parser's text, so fix the file with your
+own tooling. The file
+contributes no models, packages or MCP servers, and the rest of the scan
+completes and writes its artifacts. The severity is above the default
+`--fail-on`, so `trustbom gate` blocks until you fix the file, list its path
+under `not_in_scope:` in `trust/manual.yml` if it is not part of the product
+(for example a deliberately broken fixture), or Trust waives the finding by
+its ID in `trust/approvals.yml` (a waiver covers every `input-unparseable`
+finding). Files over the size limit, unreadable files, symbolic links and
+paths outside the repository still fail the scan.
 
 ### Declaring what the scanner cannot see
 
@@ -102,7 +151,10 @@ See the [complete `trust/manual.yml` example](../manual-declarations.md) for
 every supported field, required companion files and allowed values.
 
 Detection is manifest- and pattern-based, not a runtime proxy: it cannot see
-prompt bodies, human-in-the-loop UX, or an undeclared deployment region. Add
+prompt bodies, human-in-the-loop UX, or an undeclared deployment region. The
+scanner does not detect tools: `0 tools` and the card's "None declared. Tools are not detected by
+scanning." mean none were declared, so declare each one under `tools:` in
+`trust/manual.yml`. Add
 those facts to `trust/manual.yml` with a `reason` for anything that overrides
 an inferred value, and list any deliberately excluded paths (for example
 `experiments/**`) under `not_in_scope`. Re-run `trustbom scan` after editing
@@ -149,34 +201,34 @@ license.
 ## Example
 
 From a repository with `app/requirements.txt` listing `anthropic==0.40.0`, no
-model ID in configuration and no declarations (output from a real run;
-`<repository>` stands for the absolute path):
+model ID in configuration, no declarations and `trust/approvals.yml` already
+created by [`init`](init.md) (`<repository>` stands for the repository name):
 
 ```powershell
 trustbom scan
 ```
 
 ```text
-Wrote <repository>\trust\card.json
-Wrote <repository>\trust\card.md
-Wrote <repository>\trust\questionnaire.yml
-Wrote <repository>\trust\findings.sarif
-Found 0 model(s), 0 tool(s), 3 finding(s). Review <repository>\trust\card.md.
-Status: Not approved — Needs information
-  - [medium] model-id-undeclared: The anthropic package is present but no model ID was found in an allowlisted configuration file.
-    Next: Declare the model 'anthropic' under models: in trust/manual.yml (provider, model_id, region, reason), or list the path under not_in_scope: in trust/manual.yml if it is a false positive.
-  - [medium] no-models-detected: No AI models were detected in tracked repository inputs.
-    Next: Declare the product's models under models: in trust/manual.yml; if it uses none, Trust adds a waiver in trust/approvals.yml.
-  - [medium] subprocessor-undeclared: Provider 'anthropic' has no declared subprocessor.
-    Next: Add 'anthropic' to trust/subprocessors.yml, or list the path under not_in_scope: in trust/manual.yml if it is a false positive.
-Next: Resolve the items above, then run 'trustbom propose'.
+Scanned <repository> (12 tracked files)
+Not approved - Needs information
+  0 models, 0 tools, 0 MCP servers
+  3 findings: 3 medium
+To resolve (3; --verbose shows each fix)
+  [medium] model-id-undeclared: The anthropic package is present but no model ID was found in an allowlisted configuration file.
+  [medium] no-models-detected: No AI models were detected in tracked repository inputs.
+  [medium] subprocessor-undeclared: Provider 'anthropic' has no declared subprocessor.
+Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+Next steps
+  1. Declare the model 'anthropic' under models: in trust/manual.yml (provider, model_id, region, reason), or list the path under not_in_scope: in trust/manual.yml if it is a false positive
+  2. Declare the product's models under models: in trust/manual.yml; if it uses none, Trust adds a waiver in trust/approvals.yml
+  3. Resolve the items above, then run 'trustbom propose'
 ```
 
 Exit code `0`. The three findings are `model-id-undeclared`,
 `no-models-detected` and `subprocessor-undeclared`; declaring the model in
 `trust/manual.yml` and the party in `trust/subprocessors.yml` and rescanning
-gives `Found 1 model(s), 0 tool(s), 0 finding(s).` and
-`Status: Not approved — Ready for sign-off`.
+gives `1 model, 0 tools, 0 MCP servers`, `0 findings` and
+`Not approved - Ready for sign-off`.
 
 ## Common errors
 
@@ -184,6 +236,8 @@ gives `Found 1 model(s), 0 tool(s), 0 finding(s).` and
   closest option and the usage, writes nothing and exits `1`.
 - A `manual-invalid` finding: the overlay in `trust/manual.yml` is invalid; the
   scan still completes and writes a draft.
+- An `input-unparseable` finding: a tracked manifest, lockfile or MCP file is
+  malformed; see [malformed tracked inputs](#malformed-tracked-inputs).
 - `scan` needs at least one commit; `init` does not.
 
 ## See also

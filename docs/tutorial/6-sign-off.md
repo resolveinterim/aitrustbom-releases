@@ -44,17 +44,16 @@ of the pull request, so Git records who approved which version and when.
    Output of `trustbom scan`:
 
    ```text
+   Scanned abingdon-taxi-solutions (26 tracked files)
+   Approved
+     2 models, 0 tools, 0 MCP servers
+     0 findings
+   Wrote trust/ (card.md, questionnaire.yml, findings.sarif)
    No changes detected; trust/card.json is up to date.
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/card.md.
-   Status: Approved
-   Next: None: the default branch holds Trust's approval of this graph.
    ```
 
    The merge changed nothing in the graph, so the scan leaves
-   `trust/card.json` as it is. Open `trust/card.md`: its status is now **Approved**, with Trust's two
+   `trust/card.json` as it is. An approved graph needs no next step. Open `trust/card.md`: its status is now **Approved**, with Trust's two
    decisions. The section below it, the scanner's draft classification, stays
    `unknown`, because the scanner never makes those decisions.
 

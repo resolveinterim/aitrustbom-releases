@@ -134,7 +134,7 @@ applies.
 |---|---|
 | `not_in_scope` | List of `{ path, reason }` entries. `path` is a supported repository-relative glob. Do not use a list of bare strings. Exclusions narrow detection; they are not a waiver or a way to hide shipped AI usage. |
 | `models` | Each row requires `provider`, `model_id` and `reason`; `region` and `endpoint` are optional. Use the graph's provider identifier, such as `anthropic`, `openai`, `bedrock`, `vertex` or `azure-openai`, and the actual deployed model ID. Endpoint, when supplied, must be an absolute HTTP(S) URL, not a secret. An endpoint alone does not prove a deployment region. |
-| `tools` | Each row requires `name`, `effect` and `reason`. Effect is exactly `unknown`, `read`, `write` or `send`. Name the same tool consistently so manual and inferred entries can be matched. |
+| `tools` | Each row requires `name`, `effect` and `reason`. Effect is exactly `unknown`, `read`, `write` or `send`. The scanner does not detect tools, so every tool comes from this section; name each tool consistently across declarations. |
 | `data_classes` | Each row requires `class`, boolean `to_model` and `reason`. Class labels are descriptive strings, not a fixed taxonomy. `false` is an explicit declaration that this class is not sent to a model; omitting a class does not establish that fact. Rows do not select a particular model. |
 | `prompt_bodies_stored` | `{ value: true/false, reason: ... }`. Declare application prompt-body storage; this is not a substitute for the provider-retention declaration. Omit the block if you cannot establish the fact. |
 | `human_send_required` | `{ value: true/false, reason: ... }`. Whether a human must confirm sending. The scanner cannot verify your user interface or enforcement. |

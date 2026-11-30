@@ -64,12 +64,12 @@ your own fork.
    ```
 
    Every rule line shows `[verified]`, but the first line reads
-   `AI TrustBOM enforcement level: violation` and the command exits `3`. The
+   `Enforcement level: violation` and the command exits `3`. The
    history check names your page 6 sign-off:
 
    ```text
-   Approval history audit: violation (1 approval commit(s) since <8 hex characters>)
-     - trust/approvals.yml at <8 hex characters>: pull request #1 lacks an approval of the final push by a CODEOWNER other than the author or last pusher
+     Approval history audit: violation (1 approval commit(s) since <8 hex characters>)
+       - trust/approvals.yml at <8 hex characters>: pull request #1 lacks an approval of the final push by a CODEOWNER other than the author or last pusher
    ```
 
    That is correct: you approved your own change. Both short ids are the
@@ -83,7 +83,7 @@ your own fork.
    earnings, from an MCP server. Add it on a new branch and open a pull
    request:
 
-   **PowerShell / bash:**
+   **PowerShell / bash:** (skip `git switch main` if you are already on it)
 
    ```sh
    git switch main
@@ -96,7 +96,8 @@ your own fork.
    gh pr create --fill
    ```
 
-5. **Read the pull request comment.** Wait a minute or two, then refresh the\n   pull request page. The check fails, and the comment now compares the
+5. **Read the pull request comment.** Wait a minute or two, then refresh the
+   pull request page. The check fails, and the comment now compares the
    pull request with the approved version on `main`:
 
    ```text
@@ -140,22 +141,20 @@ your own fork.
    Output of `trustbom propose`:
 
    ```text
-   Wrote proposal to trust/approvals.yml (graph <64 hex characters>).
-   EU AI Act decisions: high_risk no, article_50 yes (change them with --high-risk and --article-50).
-   Wrote <repo>/trust/card.json
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/card.md.
-   Status: Proposed, not approved
-   Next: Commit trust/approvals.yml and trust/card.json, open a pull request, and have a CODEOWNER other than you approve and merge it.
-   git add trust/approvals.yml trust/card.json
-   Commit them and open a pull request; a CODEOWNER other than its author approves and merges it (GitHub enforces this only after `trustbom github-rules apply`). approved_by is a claimed identity; only the merged default-branch graph is Approved and exportable.
+   Proposed trust/approvals.yml for Trust's review
+     EU AI Act decisions: high_risk no, article_50 yes (change them with --high-risk and --article-50)
+   Proposed, not approved
+     2 models, 0 tools, 1 MCP server
+     0 findings
+   Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   Next steps
+     1. Stage the files: git add trust/approvals.yml trust/card.json
+     2. Commit them and open a pull request; a CODEOWNER other than you approves and merges it (GitHub enforces this only after 'trustbom github-rules apply')
    ```
 
    The comment changes to **Status: Proposed, not approved** and the check
-   passes. The `Found` line counts models, tools and findings; the MCP server
-   is listed in `trust/card.md`.
+   passes. The summary counts models, tools, MCP servers and findings, and
+   shows the two decisions it kept.
 
 7. **Try to merge.** The check passed, but GitHub does not let you merge:
    the pull request needs an approving review, and GitHub does not let you
@@ -167,7 +166,7 @@ your own fork.
    account, open the pull request, select **Files changed > Review changes >
    Approve**, then merge it with a merge commit. Back in your clone:
 
-   **PowerShell / bash:**
+   **PowerShell / bash:** (skip `git switch main` if you are already on it)
 
    ```sh
    git switch main
@@ -176,8 +175,8 @@ your own fork.
    trustbom github-rules check --github
    ```
 
-   The scan reports `Status: Approved` again, now for the version with the MCP
-   server. The check now reads `AI TrustBOM enforcement level: enforced`: the
+   The scan reports `Approved` again, now for the version with the MCP
+   server (`2 models, 0 tools, 1 MCP server`). The check now reads `Enforcement level: enforced`: the
    latest sign-off was approved by someone other than its author, under the
    rule.
 

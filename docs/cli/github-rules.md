@@ -120,7 +120,8 @@ trustbom github-rules check
 ```
 
 ```text
-AI TrustBOM enforcement level: unverified
+Enforcement level: unverified
+  This level describes how approval changes were controlled. It is not an approval.
   [unverified] Active ruleset on the default branch, no bypass actors: not checked (offline)
   [unverified] Pull request with 1 or more approvals: not checked (offline)
   [unverified] CODEOWNER review required: not checked (offline)
@@ -129,9 +130,9 @@ AI TrustBOM enforcement level: unverified
   [unverified] Force pushes and branch deletion blocked: not checked (offline)
   [unverified] Merge commits only: not checked (offline)
   [unverified] Required status check "Scan and gate": not checked (offline)
-Approval history audit: unverified (not checked (offline))
-No GitHub calls were made. Pass --github to verify the rules and audit approval history.
-This level describes how approval changes were controlled. It is not an approval.
+  Approval history audit: unverified (not checked (offline))
+Next steps
+  1. No GitHub calls were made. Pass --github to verify the rules and audit approval history.
 ```
 
 Exit code `0`. Add `--github` to read the repository's rulesets through `gh`.

@@ -75,7 +75,8 @@ request is where AI TrustBOM has to catch the change and say what is needed.
    Next: Run trustbom scan (or trustbom propose when signing off) and commit trust/card.json to this pull request.
    ```
 
-   Read it as a to-do list:
+   Read it from the top: the **Status** and **Gate** lines are the verdict,
+   and the list under them is the to-do list.
 
    - **The record is out of date.** The pull request adds AI, but the
      committed `trust/card.json` still describes the product without it.

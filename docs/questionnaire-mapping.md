@@ -20,7 +20,7 @@ The single-system command reads the approved-baseline `trust/card.json` and
 default-branch `trust/approvals.yml`, using the same medium finding threshold
 and approval checks as `trustbom export`. It never reads the current branch's
 draft graph as a substitute. It maps exact normalized wording from the approved
-eight-question bank and built-in keyword aliases. Optionally commit
+question bank and built-in keyword aliases. Optionally commit
 `trust/question-map.yml` for buyer-specific aliases:
 
 ```yaml
@@ -63,6 +63,44 @@ Use `--from <artifacts-dir>` to answer from verified approved sibling-repository
 bundles rather than a local monorepo. Verification requires access to each
 source repository's current default-branch approval; an uploaded `card.json`
 is not evidence of approval by itself.
+
+## How answers are produced
+
+Answers are looked up, not generated. Three things take part:
+
+1. **The approved record.** `trust/card.json` on the default branch holds the
+   facts (models, regions, processors, declarations) and Trust's sign-off in
+   `trust/approvals.yml` says they are approved.
+2. **A fixed bank of eleven canonical questions** (`Q1` to `Q11`, listed
+   above). The bank is built into `trustbom`; each canonical question has one
+   rule that reads its answer and its citations from the record. The draft
+   `trust/questionnaire.yml` that every scan writes is this same bank
+   answered from the draft record. `answer` does not read that file; it
+   answers from the approved record.
+3. **Your customer's CSV.** `answer` matches each customer question to a
+   canonical question by its wording (built-in patterns, plus your own
+   aliases), then copies the canonical answer into the row. The optional
+   `section` column belongs to the customer: it is carried through to
+   `answers.csv` and `unmatched.csv` unchanged and is never used for matching.
+
+A question that matches no canonical question, or more than one, is not
+guessed: it goes to `export/unmatched.csv` for Trust to answer by hand.
+
+## Adding your own questions
+
+There are two cases, and they are different.
+
+**The customer asks a canonical question in different words.** Add an alias.
+Commit `trust/question-map.yml` with a `match` expression and the canonical ID
+it should map to (see the example above). Run `answer` again; the row now
+matches and cites the same evidence as any other answer to that question.
+Aliases never change the record or the approval.
+
+**The customer asks something the bank does not cover**, such as how
+different roles use AI. The record holds no fact for it, so `answer` leaves
+it unmatched on purpose: the row goes to `export/unmatched.csv`, and Trust
+answers it by hand. That answer is Trust's statement, not an approved fact.
+You cannot add your own canonical questions or answer rules yet.
 
 ## Buyer-answer drift
 

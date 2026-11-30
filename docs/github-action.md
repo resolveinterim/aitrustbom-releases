@@ -1,7 +1,7 @@
 # AI TrustBOM GitHub Action
 
-**A customer asked what AI you use. Answer with evidence a named person
-approved.** AI TrustBOM keeps an approved record of the AI in your product,
+**A customer asked what AI you use. Answer with evidence that a named person
+has approved.** AI TrustBOM keeps an approved record of the AI in your product,
 and stops new AI from shipping until Trust signs it off. This Action is
 where developers meet it: it runs on every pull request, and its comment is
 the main interface.

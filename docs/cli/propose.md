@@ -5,7 +5,7 @@
 ```text
 trustbom propose [--by <identity>] [--system <id>] [--baseline <path>]
     [--fail-on <severity>] [--high-risk yes|no] [--article-50 yes|no]
-    [--dry-run]
+    [--dry-run] [--verbose]
 ```
 
 ## Purpose
@@ -69,7 +69,7 @@ matches the approval.
 gate. It refuses with exit `2` and writes nothing when anything blocks a
 proposal: unwaived findings at the threshold (default `medium`), rejections,
 break-glass, invalid manual input, an invalid approval file or a missing
-identity. Each blocker is listed with a `Next:` line naming the fix.
+identity. Each blocker is listed with a `Fix:` line naming the fix.
 
 - **First sign-off.** Both decisions are required. At a terminal, `propose`
   asks the two questions in plain words when a flag is missing; in a
@@ -95,6 +95,7 @@ identity. Each blocker is listed with a `Next:` line naming the fix.
 | `--high-risk yes\|no` | Trust's decision on EU AI Act high-risk status. Required on the first sign-off (asked at a terminal if omitted); afterwards it replaces the recorded value. |
 | `--article-50 yes\|no` | Trust's decision on whether the Article 50 transparency duties apply. Required on the first sign-off (asked at a terminal if omitted); afterwards it replaces the recorded value. |
 | `--dry-run` | Print the proposal without writing any file. |
+| `--verbose` | Print the graph fingerprint and the claimed-identity note, and list every blocker (five are shown by default). |
 
 ```text
 trustbom propose --high-risk no --article-50 yes
@@ -127,12 +128,12 @@ trustbom propose --dry-run --high-risk no --article-50 yes
 ```
 
 ```text
-Dry run for trust/approvals.yml (no files written):
-approved_graph_sha: 3dce16d517c53a3faee91a3384f4e9f5df9b241d446ea108a605d28aa72a93c8
-approved_by: "trust@example.com"
-approved_at: 2026-11-20T02:22:37Z
-high_risk: no
-article_50: yes
+Dry run for trust/approvals.yml (no files written)
+  approved_graph_sha: 3dce16d517c53a3faee91a3384f4e9f5df9b241d446ea108a605d28aa72a93c8
+  approved_by: "trust@example.com"
+  approved_at: 2026-11-20T02:22:37Z
+  high_risk: no
+  article_50: yes
 ```
 
 Exit code `0`. Then write it:
@@ -142,20 +143,20 @@ trustbom propose --high-risk no --article-50 yes
 ```
 
 ```text
-Wrote proposal to trust/approvals.yml (graph 3dce16d517c53a3faee91a3384f4e9f5df9b241d446ea108a605d28aa72a93c8).
-Wrote <repository>\trust\card.json
-Wrote <repository>\trust\card.md
-Wrote <repository>\trust\questionnaire.yml
-Wrote <repository>\trust\findings.sarif
-Found 1 model(s), 0 tool(s), 0 finding(s). Review <repository>\trust\card.md.
-Status: Proposed, not approved
-Next: Commit trust/approvals.yml and trust/card.json, open a pull request, and have a CODEOWNER other than you approve and merge it.
-git add trust/approvals.yml trust/card.json
-Commit them and open a pull request; a CODEOWNER other than its author approves and merges it (GitHub enforces this only after `trustbom github-rules apply`). approved_by is a claimed identity; only the merged default-branch graph is Approved and exportable.
+Proposed trust/approvals.yml for Trust's review
+Proposed, not approved
+  1 model, 0 tools, 0 MCP servers
+  0 findings
+Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+Next steps
+  1. Stage the files: git add trust/approvals.yml trust/card.json
+  2. Commit them and open a pull request; a CODEOWNER other than you approves and merges it (GitHub enforces this only after 'trustbom github-rules apply')
 ```
 
 Commit the two files and open the pull request; after the merge the status is
-**Approved**. A rerun with nothing changed prints
+**Approved**. `--verbose` also prints the graph fingerprint and a note that
+`approved_by` is a claimed identity, and lists every blocker when a run is
+refused (five are shown by default). A rerun with nothing changed prints
 `Proposal already recorded in trust/approvals.yml; no file changes.`
 
 ## Common errors
@@ -164,14 +165,14 @@ With unresolved `medium` findings the command refuses (exit `2`, nothing
 written):
 
 ```text
-Proposal refused: 2 item(s) must be resolved first.
-  - [medium] region-unknown: The deployment region for gemini could not be determined.
-    Next: Declare the region for 'gemini' under models: in trust/manual.yml (provider, model_id, region, reason).
-  - [medium] subprocessor-undeclared: Provider 'gemini' has no declared subprocessor.
-    Next: Add 'gemini' to trust/subprocessors.yml, or list the path under not_in_scope: in trust/manual.yml if it is a false positive.
+Proposal refused: 2 items must be resolved first.
+  [medium] region-unknown: The deployment region for gemini could not be determined.
+    Fix: Declare the region for 'gemini' under models: in trust/manual.yml (provider, model_id, region, reason).
+  [medium] subprocessor-undeclared: Provider 'gemini' has no declared subprocessor.
+    Fix: Add 'gemini' to trust/subprocessors.yml, or list the path under not_in_scope: in trust/manual.yml if it is a false positive.
 ```
 
-Follow each `Next:` line (see [manual declarations](../manual-declarations.md)),
+Follow each `Fix:` line (see [manual declarations](../manual-declarations.md)),
 commit the change, and run `propose` again. Other refusals:
 
 - **`The first sign-off needs both decisions`**: pass `--high-risk yes|no` and

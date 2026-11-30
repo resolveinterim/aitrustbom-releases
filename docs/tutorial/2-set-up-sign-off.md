@@ -1,9 +1,9 @@
 # 2. Set up sign-off
 
-**Why:** a draft is not something you can give a customer. Before the record
-counts, a named person (Trust) has to sign it off, and new AI must not reach
-`main` without that sign-off. This page adds the files that make that happen
-on every pull request.
+**Why:** a draft is not something you can give a customer. A named person
+(Trust) has to approve it before it can be used as evidence, and new AI must
+not reach `main` without that approval. This page adds the files that make
+that happen on every pull request.
 
 ## Try it
 
@@ -19,19 +19,12 @@ on every pull request.
    Output:
 
    ```text
-   Initialization plan for <repo>:
-     create: trust/system.yml
-     create: trust/manual.yml
-     create: trust/approvals.yml
-     create: .github/CODEOWNERS
-     create: .github/rulesets/trustbom.json
-     create: .github/workflows/ai-trustbom.yml
-     create: .github/actions/trustbom/action.yml
-     create: .github/actions/trustbom/install/action.yml
-     append: .gitignore
-   Created 8 file(s); preserved 0 existing file(s); appended to 1 existing file(s).
-   Next: review the generated files, replace CODEOWNERS examples, commit them, then run `trustbom scan` and `trustbom gate`.
-   Approval protection: .github/rulesets/trustbom.json holds the ruleset. A repository admin applies it with `trustbom github-rules apply`, or imports it in GitHub (Settings > Rules > Rulesets > Import a ruleset). Until then approvals are advisory.
+   Initialized AI TrustBOM: created 8 files, appended to 1 existing file, preserved 0 existing files
+   Run with --verbose to list each file.
+   Next steps
+     1. Review the generated files and replace the CODEOWNERS examples
+     2. Commit them, then run trustbom scan and trustbom gate
+     3. Have a repository admin run trustbom github-rules apply to enforce approval review (.github/rulesets/trustbom.json); until then approvals are advisory
    ```
 
    The files that matter here:
@@ -47,6 +40,12 @@ on every pull request.
    `init` also tells Git to ignore `trust/card.md`, `trust/questionnaire.yml`
    and `trust/findings.sarif`, which every scan rewrites. Only
    `trust/card.json`, the machine-readable record, is committed.
+
+   Do not worry about the files in `trust/` yet; later pages return to the
+   three that matter. In one line each: `card.json` is the record the scan builds,
+   `manual.yml` holds facts a person declares (page 4) and `approvals.yml`
+   holds Trust's sign-off (pages 5 and 6). The
+   glossary defines them.
 
 2. **Name the reviewer.** Open `.github/CODEOWNERS` and replace each
    `@legal-trust @platform-security` with your own GitHub account, so the file
@@ -67,8 +66,12 @@ on every pull request.
 
 3. **Scan, then commit and push.** The pull-request check compares each pull
    request with the committed `trust/card.json`, so commit it with the other
-   files. The scan reads only files Git tracks, so the first `git add -A`
-   lets it see the new files:
+   files. The scan reads only files Git tracks, so every fact cites a file
+   that is in the repository rather than something on one developer's
+   machine. Files you have already committed are tracked, including your
+   uncommitted edits to them. A brand-new file is not tracked until you
+   `git add` it, which is why the first `git add -A` comes before the scan.
+   The pull-request check scans what you commit, so it is unaffected:
 
    **PowerShell / bash:**
 
@@ -83,17 +86,18 @@ on every pull request.
    Output of `trustbom scan`:
 
    ```text
-   Wrote <repo>/trust/card.json
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 1 model(s), 0 tool(s), 2 finding(s). Review <repo>/trust/card.md.
-   Status: Not approved — Needs information
-     - [medium] region-unknown: The deployment region for openai could not be determined.
-       Next: Declare the region for 'openai' under models: in trust/manual.yml (provider, model_id, region, reason).
-     - [medium] subprocessor-undeclared: Provider 'openai' has no declared subprocessor.
-       Next: Add 'openai' to trust/subprocessors.yml, or list the path under not_in_scope: in trust/manual.yml if it is a false positive.
-   Next: Resolve the items above, then run 'trustbom propose'.
+   Scanned abingdon-taxi-solutions (23 tracked files)
+   Not approved - Needs information
+     1 model, 0 tools, 0 MCP servers
+     2 findings: 2 medium
+   To resolve (2)
+     [medium] region-unknown: The deployment region for openai could not be determined.
+     [medium] subprocessor-undeclared: Provider 'openai' has no declared subprocessor.
+   Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   Next steps
+     1. Declare the region for 'openai' under models: in trust/manual.yml (provider, model_id, region, reason)
+     2. Add 'openai' to trust/subprocessors.yml, or list the path under not_in_scope: in trust/manual.yml if it is a false positive
+     3. Resolve the items above, then run 'trustbom propose'
    ```
 
    Now that the sign-off files exist, `scan` reports the status and the gaps.

@@ -57,19 +57,13 @@ so Trust signs the moved system off again.
    Output of `trustbom init --portfolio`:
 
    ```text
-   Initialization plan for <repo>:
-     create: trust/portfolio.yml
-     preserve: .github/CODEOWNERS
-     preserve: .github/rulesets/trustbom.json
-     create: .github/workflows/ai-trustbom-portfolio.yml
-     create: .github/workflows/portfolio.yml
-     preserve: .github/actions/trustbom/action.yml
-     preserve: .github/actions/trustbom/install/action.yml
-     append: .gitignore
-   Warning: .github/rulesets/trustbom.json requires the single-system check "Scan and gate", which a portfolio does not run, so once it is applied no pull request can merge. Replace it with "portfolio / Portfolio approval gate" in that file, then have a repository admin run `trustbom github-rules apply`.
-   Created 3 file(s); preserved 4 existing file(s); appended to 1 existing file(s).
-   Next: set real tracked system paths, replace CODEOWNERS examples, review the generated portfolio workflow and Action, and review existing protection rules.
-   Approval protection: .github/rulesets/trustbom.json holds the ruleset. A repository admin applies it with `trustbom github-rules apply`, or imports it in GitHub (Settings > Rules > Rulesets > Import a ruleset). Until then approvals are advisory.
+   Warning: .github/rulesets/trustbom.json requires the single-system check "Scan and gate", which a portfolio does not run, so once it is applied no pull request can merge. Replace it with "portfolio / Portfolio approval gate" in that file, then have a repository admin run trustbom github-rules apply.
+   Initialized AI TrustBOM: created 3 files, appended to 1 existing file, preserved 4 existing files
+   Run with --verbose to list each file.
+   Next steps
+     1. Set real tracked system paths, replace the CODEOWNERS examples and review the generated portfolio workflow and Action
+     2. Commit the files, then run trustbom scan and trustbom gate
+     3. Have a repository admin run trustbom github-rules apply to enforce approval review (.github/rulesets/trustbom.json); until then approvals are advisory
    ```
 
    Do what the warning says. The ruleset you made on page 2 requires the
@@ -144,14 +138,14 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Scanned portfolio: Abingdon Taxi Solutions
-   Wrote <repo>/trust/systems/taxi-service/card.json
-   Wrote <repo>/trust/systems/taxi-service/card.md
-   Wrote <repo>/trust/systems/taxi-service/questionnaire.yml
-   Wrote <repo>/trust/systems/taxi-service/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/taxi-service/card.md.
-   Status: Not approved — Ready for sign-off
-   Next: Run 'trustbom propose --system taxi-service' to ask Trust to sign off.
+   Scanned portfolio: Abingdon Taxi Solutions (1 system)
+   taxi-service
+     Not approved - Ready for sign-off
+       2 models, 0 tools, 0 MCP servers
+       0 findings
+     Wrote trust/systems/taxi-service/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   Next steps
+     1. taxi-service: Run 'trustbom propose --system taxi-service' to ask Trust to sign off
    ```
 
 5. **Propose that one system.** `--system` names the system; it writes that
@@ -168,20 +162,19 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Wrote proposal to trust/systems/taxi-service/approvals.yml (graph <64 hex characters>).
-   No changes detected; trust/systems/taxi-service/card.json is up to date.
-   Wrote <repo>/trust/systems/taxi-service/card.md
-   Wrote <repo>/trust/systems/taxi-service/questionnaire.yml
-   Wrote <repo>/trust/systems/taxi-service/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/taxi-service/card.md.
-   Status: Proposed, not approved
-   Next: Commit trust/systems/taxi-service/approvals.yml and trust/card.json, open a pull request, and have a CODEOWNER other than you approve and merge it.
-   git add trust/systems/taxi-service/approvals.yml trust/systems/taxi-service/card.json
-   Commit them and open a pull request; a CODEOWNER other than its author approves and merges it (GitHub enforces this only after `trustbom github-rules apply`). approved_by is a claimed identity; only the merged default-branch graph is Approved and exportable.
+   Proposed trust/systems/taxi-service/approvals.yml for Trust's review
+   Proposed, not approved
+     2 models, 0 tools, 0 MCP servers
+     0 findings
+   Wrote trust/systems/taxi-service/ (card.md, questionnaire.yml, findings.sarif)
+   trust/systems/taxi-service/card.json already matches the proposed graph.
+   Next steps
+     1. Stage the files: git add trust/systems/taxi-service/approvals.yml trust/systems/taxi-service/card.json
+     2. Commit them and open a pull request; a CODEOWNER other than you approves and merges it (GitHub enforces this only after 'trustbom github-rules apply')
    ```
 
-   The `Next:` line names `trust/card.json` generally; the `git add` line
-   below it has the system's real paths. You moved many files, so commit
+   The `git add` line has the system's real paths. The scan in step 4 already wrote the
+   record, so `propose` reports no changes to `card.json`. You moved many files, so commit
    everything, not only those two.
 
 6. **Commit, open the pull request and merge it as Trust**, as on pages 5
@@ -206,12 +199,16 @@ so Trust signs the moved system off again.
    trustbom scan --portfolio
    ```
 
-   Output of the scan ends with:
+   Output:
 
    ```text
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/taxi-service/card.md.
-   Status: Approved
-   Next: None: the default branch holds Trust's approval of this graph.
+   Scanned portfolio: Abingdon Taxi Solutions (1 system)
+   taxi-service
+     Approved
+       2 models, 0 tools, 0 MCP servers
+       0 findings
+     Wrote trust/systems/taxi-service/ (card.md, questionnaire.yml, findings.sarif)
+     No changes detected; trust/systems/taxi-service/card.json is up to date.
    ```
 
    You now have a portfolio of one approved system. The generated
@@ -323,28 +320,27 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Scanned portfolio: Abingdon Taxi Solutions
-   Wrote <repo>/trust/systems/dispatch/card.json
-   Wrote <repo>/trust/systems/dispatch/card.md
-   Wrote <repo>/trust/systems/dispatch/questionnaire.yml
-   Wrote <repo>/trust/systems/dispatch/findings.sarif
-   Found 1 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/dispatch/card.md.
-   Status: Not approved — Ready for sign-off
-   Next: Run 'trustbom propose --system dispatch' to ask Trust to sign off.
-   No changes detected; trust/systems/taxi-service/card.json is up to date.
-   Wrote <repo>/trust/systems/taxi-service/card.md
-   Wrote <repo>/trust/systems/taxi-service/questionnaire.yml
-   Wrote <repo>/trust/systems/taxi-service/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/taxi-service/card.md.
-   Status: Approved
-   Next: None: the default branch holds Trust's approval of this graph.
+   Scanned portfolio: Abingdon Taxi Solutions (2 systems)
+   dispatch
+     Not approved - Ready for sign-off
+       1 model, 0 tools, 0 MCP servers
+       0 findings
+     Wrote trust/systems/dispatch/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   taxi-service
+     Approved
+       2 models, 0 tools, 0 MCP servers
+       0 findings
+     Wrote trust/systems/taxi-service/ (card.md, questionnaire.yml, findings.sarif)
+     No changes detected; trust/systems/taxi-service/card.json is up to date.
+   Next steps
+     1. dispatch: Run 'trustbom propose --system dispatch' to ask Trust to sign off
    ```
 
    Adding `dispatch` did not disturb `taxi-service`: its record is unchanged
    and it is still **Approved**.
 
 4. **Run the gate.** [`trustbom gate --portfolio`](../cli/gate.md) judges each
-   system against its own approval and prints one pull-request comment per
+   system against its own approval and prints a short summary per
    system:
 
    **PowerShell / bash:**
@@ -353,35 +349,27 @@ so Trust signs the moved system off again.
    trustbom gate --portfolio
    ```
 
-   It exits `3`: one of two systems needs approval. The first comment is for
-   `dispatch`, the second for `taxi-service`, shortened here:
+   It exits `3`: one of two systems needs approval. The output has one
+   section per system:
 
    ```text
-   ## AI TrustBOM portfolio gate: Abingdon Taxi Solutions
-   <!-- ai-trustbom-pr-comment -->
-   ## AI TrustBOM
-
-   **Status:** Not approved — Ready for sign-off
-
-   **Gate:** bootstrap required
-
-   **Next:** Run `trustbom propose --system dispatch` to ask Trust to sign off.
-
-   ...
-
-   ## AI TrustBOM
-
-   **Status:** Approved
-
-   **Gate:** passed
-
-   **Next:** None: the default branch holds Trust's approval of this graph.
-
-   ...
+   Portfolio gate failed: Abingdon Taxi Solutions (1 of 2 systems need action)
+   dispatch: gate failed
+     Not approved - Ready for sign-off
+     The gate is blocked because this repository has no approved version yet.
+       1 model, 0 tools, 0 MCP servers
+       0 findings
+   taxi-service: gate passed
+     Approved
+     The current version matches its approval and has no blocking policy conditions.
+       2 models, 0 tools, 0 MCP servers
+       0 findings
+   Next steps
+     1. dispatch: Run 'trustbom propose --system dispatch' to ask Trust to sign off
    ```
 
-   This is what a reviewer sees on the pull request: the gate blocks the
-   system that changed and leaves the other alone.
+   The gate blocks the system that changed and leaves the other alone. The
+   pull-request comment, posted by the Action, shows the full detail.
 
 5. **Try to build the pack too early.** `pack` renders the portfolio from
    what is approved on the default branch, and `main` has one system, not
@@ -419,16 +407,15 @@ so Trust signs the moved system off again.
    Output of `trustbom propose`:
 
    ```text
-   Wrote proposal to trust/systems/dispatch/approvals.yml (graph <64 hex characters>).
-   No changes detected; trust/systems/dispatch/card.json is up to date.
-   Wrote <repo>/trust/systems/dispatch/card.md
-   Wrote <repo>/trust/systems/dispatch/questionnaire.yml
-   Wrote <repo>/trust/systems/dispatch/findings.sarif
-   Found 1 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/systems/dispatch/card.md.
-   Status: Proposed, not approved
-   Next: Commit trust/systems/dispatch/approvals.yml and trust/card.json, open a pull request, and have a CODEOWNER other than you approve and merge it.
-   git add trust/systems/dispatch/approvals.yml trust/systems/dispatch/card.json
-   Commit them and open a pull request; a CODEOWNER other than its author approves and merges it (GitHub enforces this only after `trustbom github-rules apply`). approved_by is a claimed identity; only the merged default-branch graph is Approved and exportable.
+   Proposed trust/systems/dispatch/approvals.yml for Trust's review
+   Proposed, not approved
+     1 model, 0 tools, 0 MCP servers
+     0 findings
+   Wrote trust/systems/dispatch/ (card.md, questionnaire.yml, findings.sarif)
+   trust/systems/dispatch/card.json already matches the proposed graph.
+   Next steps
+     1. Stage the files: git add trust/systems/dispatch/approvals.yml trust/systems/dispatch/card.json
+     2. Commit them and open a pull request; a CODEOWNER other than you approves and merges it (GitHub enforces this only after 'trustbom github-rules apply')
    ```
 
    This pull request touches only `dispatch`'s approval file, so Trust
@@ -450,12 +437,12 @@ so Trust signs the moved system off again.
    Output of `trustbom pack`:
 
    ```text
-   Packed approved portfolio: Abingdon Taxi Solutions
-   Wrote <repo>/export/portfolio/card.md
-   Wrote <repo>/export/portfolio/questionnaire.yml
-   Wrote <repo>/export/portfolio/systems/dispatch/card.md
-   Wrote <repo>/export/portfolio/systems/taxi-service/card.md
-   Wrote <repo>/export/portfolio/manifest.json
+   Packed approved portfolio Abingdon Taxi Solutions (2 systems)
+     Wrote export/portfolio/ (card.md, questionnaire.yml, manifest.json)
+     Wrote 2 system cards
+   Run with --verbose to list each system card.
+   Next steps
+     1. Buyers can check the pack offline: trustbom verify export/portfolio
    ```
 
    `export/portfolio/card.md` is the cover card for the company, with one
@@ -473,8 +460,9 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Wrote <repo>/export/answers.csv (5 matched)
-   Wrote <repo>/export/unmatched.csv (0 unmatched)
+   Answered all 5 questions from the approved graph
+     Wrote export/answers.csv (5 matched)
+     Wrote export/unmatched.csv (0 unmatched)
    ```
 
    Each answer is given per system, for example RFI-02 reads
@@ -494,8 +482,7 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Verified 6 file(s) plus manifest.json across 2 system(s) against manifest.json.
-   Pack verification: OK
+   Pack verified: 6 files plus manifest.json across 2 systems match manifest.json
    ```
 
    `export/answers.csv` sits beside the pack, not in it, so the manifest does
@@ -512,9 +499,8 @@ so Trust signs the moved system off again.
    Output:
 
    ```text
-   Verified 6 file(s) plus manifest.json across 2 system(s) against manifest.json.
-   Repository check passed: approved fingerprints and approved graph commits match the default-branch approvals.
-   Pack verification: OK
+   Pack verified: 6 files plus manifest.json across 2 systems match manifest.json
+     Repository check passed: approved fingerprints and approved graph commits match the default-branch approvals.
    ```
 
 ## What you now have

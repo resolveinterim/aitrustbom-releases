@@ -76,27 +76,14 @@ paid.
 
    ```text
    Your trial license ends on <date> (UTC).
-   License: trial
-   Trial ends: <date> (UTC). A trial does not renew.
+     License: trial
+     A trial does not renew.
    ```
 
 4. **Export the approved record.** [`trustbom export`](../cli/export.md#example)
    finds Trust's sign-off on `main` as you last pulled it from GitHub, checks
    that it still matches, and writes the customer copy to `export/`. It uses
    the approved version even if you are on another branch.
-
-   First check that your clone has page 6's merge. If this prints nothing,
-   run `git pull` and check again; if it still prints nothing, the pull
-   request is not merged on GitHub yet:
-
-   **PowerShell / bash:**
-
-   ```sh
-   git fetch origin
-   git log origin/main --merges -1 --oneline
-   ```
-
-   Then export:
 
    **PowerShell / bash:**
 
@@ -105,29 +92,37 @@ paid.
    ```
 
    If it fails with `There is no approval for this repository on the default
-   branch`, your clone does not have the merge yet: run `git pull` and try
-   again.
+   branch`, your clone does not have page 6's merge yet: run `git pull` and
+   try again. If it still fails, the pull request is not merged on GitHub.
 
    Output:
 
    ```text
-   Wrote <repo>/export/card.md
-   Wrote <repo>/export/questionnaire.yml
-   Wrote <repo>/export/manifest.json
-   Removed earlier export files not in this export: trustbom.cdx.json
-   License: trial for GitHub owner <your-owner>
-   Approved graph fingerprint: <12 hex characters>
-   Full fingerprint: <64 hex characters>
-   Approved graph commit: <40 hex characters>
+   Exported approved graph <12 hex characters> to export/ (card.md, questionnaire.yml, manifest.json)
+     From the approval on the default branch; not a draft.
+     Removed earlier export files not in this export: trustbom.cdx.json
+     License: trial for GitHub owner <your-owner>
+   Next steps
+     1. Check the files offline: trustbom verify export
    ```
 
-   The last line is the merge from page 6. `export/card.md` is the customer
+   The 12 characters identify the approved record. Add `--verbose` to see the
+   full fingerprint and the approved graph commit, which is the merge from
+   page 6. `export/card.md` is the customer
    copy of the record, marked approved. The CycloneDX file from page 1's
    draft is removed because this export did not ask for one
    (`--format cyclonedx` adds it); page 8 publishes its own copy.
 
 5. **Answer the questionnaire.** [`trustbom answer`](../cli/answer.md#example)
-   matches each question to the approved record:
+   matches each question to the approved record. Nothing is generated or
+   guessed: `trustbom` has a built-in set of eleven questions it can answer
+   (the same ones as the draft `trust/questionnaire.yml` from page 1),
+   `answer` matches the customer's wording to one of them, and the answer is
+   read from the approved `trust/card.json`. The `section` column is the
+   customer's own, copied through unchanged. To handle a customer's different
+   wording, or to see why a question stays unmatched, read
+   [how answers are produced](../questionnaire-mapping.md#how-answers-are-produced)
+   and [adding your own questions](../questionnaire-mapping.md#adding-your-own-questions).
 
    **PowerShell / bash:**
 
@@ -138,9 +133,14 @@ paid.
    Output:
 
    ```text
-   Wrote <repo>/export/answers.csv (5 matched)
-   Wrote <repo>/export/unmatched.csv (0 unmatched)
+   Answered all 5 questions from the approved graph
+     Wrote export/answers.csv (5 matched)
+     Wrote export/unmatched.csv (0 unmatched)
    ```
+
+   If `answer` reports that a file may be open in another program or is
+   blocked, close `rfi/request.csv` or `export/answers.csv` in Excel and run
+   it again.
 
    `export/answers.csv` has the columns `id`, `question`, `section`, `answer`,
    `cites` and `confidence`. In short:
@@ -149,7 +149,7 @@ paid.
    | --- | --- | --- | --- |
    | RFI-01 | Do you use AI? | `yes` | high |
    | RFI-02 | Which models and vendors are used? | `gemini: gemini-2.5-flash; openai: gpt-4o-mini` | high |
-   | RFI-03 | Is customer data used to train? | Provider training use is declared per provider; training by the vendor itself is not declared. | low |
+   | RFI-03 | Is customer data used to train? | Provider training use is declared per provider in Q10_provider_training_use; training by the vendor itself is not declared. | low |
    | RFI-04 | Where does inference run? | `gemini: europe-west2; openai: eu`, then each processor and its agreement | high |
    | RFI-05 | Is human oversight required? | `unknown` | low |
 
@@ -178,8 +178,13 @@ paid.
    Output:
 
    ```text
-   Wrote <repo>/export/answers.csv (0 matched)
-   Wrote <repo>/export/unmatched.csv (1 unmatched)
+   Answered 0 of 1 question from the approved graph
+     Wrote export/answers.csv (0 matched)
+     Wrote export/unmatched.csv (1 unmatched)
+   Next steps
+     1. Answer the rows in export/unmatched.csv separately, or add an alias in trust/question-map.yml
+     2. Rerun trustbom answer
+   Some questions are unmatched: 1 question has no matching evidence, so the exit code is 2.
    ```
 
    It exits `2`, and `export/unmatched.csv` lists the question for Trust to

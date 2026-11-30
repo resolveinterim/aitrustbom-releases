@@ -6,7 +6,7 @@ approved.
 In this tutorial **we are Abingdon Taxi Solutions**, a company that sells an
 AI-powered service to taxi firms. Our rider support already uses an OpenAI
 model. On a pull request we add a Gemini model for drivers, and AI TrustBOM
-stops it shipping until Trust signs it off. At the end we answer a customer's
+stops it shipping until Trust (an approver) signs it off. At the end we answer a customer's
 questionnaire from the approved record and publish evidence the customer can
 check.
 
@@ -58,8 +58,16 @@ Windows shows paths with `\` where these pages show `/`.
 | [8. Publish and verify](8-publish-and-verify.md) | Publish the evidence and check it as the customer | Trial |
 | [9. Enforce, then the next change](9-enforce.md) | Require a second person; the next pull request is blocked | None |
 
-Do the pages in order: each one starts where the previous one ended. Pages 1
-to 6 and 9 use free commands. The paid commands start on page 7, where you
+Do the pages in order: each one starts where the previous one ended. Page 1
+scans before page 2 sets anything up on purpose: the scan needs no setup, so
+you see what it finds first.
+
+The record moves through three states. It is a **draft** (found by a scan,
+checked by nobody) on pages 1 to 4, a **proposal** (a person has asked Trust
+to sign it off) on page 5, and **approved** only when Trust merges it on
+page 6. The [workflow diagram](../workflow-diagram.md) shows the same flow.
+
+Pages 1 to 6 and 9 use free commands. The paid commands start on page 7, where you
 request a free 30-day trial.
 
 Three pages sit beside the tutorial:
@@ -73,4 +81,4 @@ Three pages sit beside the tutorial:
   separately and publish one pack. For systems in separate repositories, give
   each repository its own TrustBOM, as in this tutorial.
 
-Start with [Before you start](before-you-start.md).
+Next: [Before you start](before-you-start.md).

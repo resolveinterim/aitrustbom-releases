@@ -65,12 +65,14 @@ trustbom verify
 ```
 
 ```text
-Pack verification: FAILED
+Pack verification failed: 1 problem found.
   - The pack has no manifest.json at '<repository>\export'.
+  Fix: do not use this pack; ask the sender for a fresh one.
 ```
 
-Exit code `2`. On an untouched approved pack the success line has the form
-`Verified <n> file(s) plus manifest.json across <m> system(s) against manifest.json.`
+Exit code `2`; the text goes to standard error. On an untouched approved pack
+the success line has the form
+`Pack verified: <n> files plus manifest.json across <m> systems match manifest.json`
 and the exit code is `0`.
 
 ## Common errors

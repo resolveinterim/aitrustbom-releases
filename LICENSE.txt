@@ -23,10 +23,10 @@ trial key for a GitHub owner.
 billed monthly or annually at the prices published on its official pricing
 page or set forth in an applicable order form.
 
-"GitHub owner" means the canonical GitHub organization or user namespace to
+"GitHub owner" means the canonical GitHub organisation or user namespace to
 which an entitlement is bound.
 
-"You" means the individual or organization that installs or uses the
+"You" means the individual or organisation that installs or uses the
 Software. You represent and warrant that You access and use the Software
 solely for business, trade, or professional purposes and not as a consumer.
 
@@ -43,10 +43,10 @@ Operations during the Trial Period and afterwards while a paid entitlement
 remains valid, including its seven-day grace period.
 Use of Paid Operations is limited to repositories whose resolved GitHub owner
 matches the owner bound to Your entitlement. You may scan and assess
-repositories that You own or are authorized to assess, and generate and
+repositories that You own or are authorised to assess, and generate and
 share the resulting output (for example card.json, card.md, questionnaire,
 SARIF, and exported packs) with Your buyers, auditors, and advisers.
-A corporate reorganization or GitHub organization rename does not change the
+A corporate reorganisation or GitHub organisation rename does not change the
 owner binding automatically. On written request, Resolve Interim may, at its
 reasonable discretion, rebind an active entitlement to a new GitHub owner
 namespace.
@@ -98,7 +98,7 @@ without a valid entitlement, using exit code 4 and a `license-*` diagnostic.
 A paid entitlement runs through the paid-through date. A grace period of up
 to seven days applies only when an automatic subscription renewal has been
 initiated and the payment provider is still processing that renewal at the
-paid-through date. It does not apply to a canceled or non-renewing
+paid-through date. It does not apply to a cancelled or non-renewing
 Subscription or to an expired Trial Period. Cancellation stops future
 renewal but does not shorten the already-paid billing period.
 

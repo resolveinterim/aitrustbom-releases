@@ -11,7 +11,7 @@ is approved. Guides for buyers say "vendor" for the company that sends a
 pack.
 
 Try it first: in any Git repository, `npx trustbom scan` lists the AI it
-found with the file each came from and writes draft questionnaire answers.
+found, with the file each came from, and writes draft questionnaire answers.
 No licence, account or setup is needed, and everything it writes is marked
 as a draft. Then the work moves into pull requests:
 

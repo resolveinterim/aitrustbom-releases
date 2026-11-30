@@ -66,9 +66,11 @@ trustbom readiness
 ```
 
 ```text
-Wrote <repository>\export\readiness\readiness.md
-Wrote <repository>\export\readiness\readiness.json
-Readiness gaps: 15; assessed: 17; excluded: 2
+Readiness checked: 15 gaps (17 assessed, 2 excluded)
+  Advisory only: it does not change the gate result and is not an approval.
+  Wrote export/readiness/ (readiness.md, readiness.json)
+Next steps
+  1. Review export/readiness/readiness.md and close the gaps it lists
 ```
 
 Exit code `0`. Add `--framework nist-ai-rmf` to also write

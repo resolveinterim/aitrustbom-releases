@@ -4,6 +4,11 @@
 product uses and where that shows up in the code. One command finds it, with
 no license, account or setup.
 
+Everything this page produces is a **draft**: what the scan found, which
+nobody has checked or approved. A draft can be wrong or incomplete, so you
+cannot send it to a customer. Pages 2 to 6 turn a draft into an approved
+record (see the [workflow diagram](../workflow-diagram.md)).
+
 ## Try it
 
 1. **Scan the repository.** [`trustbom scan`](../cli/scan.md#example) reads
@@ -19,17 +24,17 @@ no license, account or setup.
    Output:
 
    ```text
-   Wrote <repo>/trust/card.json
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 1 model(s), 0 tool(s), 2 finding(s). Review <repo>/trust/card.md.
-   Detected AI (draft, from tracked files):
-     model openai/gpt-4o-mini  (config/models.yaml:1)
-   Draft questionnaire answers: <repo>/trust/questionnaire.yml ("unknown" means no evidence was found).
-   Everything above is a draft. Nothing is approved.
-   Next: trustbom export --draft --format cyclonedx   (free watermarked CycloneDX draft)
-   Next: trustbom init   (start sign-off by a named approver)
+   Scanned abingdon-taxi-solutions (14 tracked files)
+   Draft - not approved
+     1 model, 0 tools, 0 MCP servers
+     2 findings: 2 medium
+   Detected (1)
+     model  openai/gpt-4o-mini  config/models.yaml:1
+   Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   Next steps
+     1. Review trust/card.md and trust/questionnaire.yml ("unknown" means no evidence was found)
+     2. Correct or add facts in trust/manual.yml, then rescan
+     3. Start approval: trustbom init
    ```
 
    It found the OpenAI model that rider support uses, and the line of the
@@ -86,13 +91,12 @@ no license, account or setup.
    Output:
 
    ```text
-   Wrote <repo>/export/card.md
-   Wrote <repo>/export/questionnaire.yml
-   Wrote <repo>/export/trustbom.cdx.json
-   Draft graph fingerprint: <12 hex characters>
-   Full fingerprint: <64 hex characters>
-   Status: internal draft - unapproved - not for customer use
+   Exported draft graph <12 hex characters> to export/ (card.md, questionnaire.yml, trustbom.cdx.json)
+     Internal draft - unapproved - not for customer use
    ```
+
+   The 12 characters identify this exact record; `--verbose` adds the full
+   64-character fingerprint.
 
    `export/` is ignored by Git. Do not commit anything yet: keep `trust/` as
    it is, and page 2 commits it with the sign-off files.

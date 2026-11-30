@@ -43,7 +43,13 @@ never fills a gap by guessing.
 
    A declaration in `manual.yml` takes priority over what the scan inferred,
    and the record keeps both, with the line each came from. The
-   [manual declarations guide](../manual-declarations.md) lists every field.
+   [manual declarations guide](../manual-declarations.md) and the
+   [YAML input reference](../yaml-input-reference.md) list every field and
+   say what each one means. For a missing region or processor, the scan
+   names the fields to add. Nothing prompts for the data-handling fields
+   (`retention`, `training_use`, `deletion_path`); the answers to those
+   questions stay `unknown` until you declare them, so start from the
+   workshop copy or the reference.
 
 2. **Bring the record up to date.** This is the step the comment's first
    item asked for. Scan, and check the result before you commit:
@@ -58,17 +64,17 @@ never fills a gap by guessing.
    Output:
 
    ```text
-   Wrote <repo>/trust/card.json
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/card.md.
-   Status: Not approved — Ready for sign-off
-   Next: Run 'trustbom propose' to ask Trust to sign off.
+   Scanned abingdon-taxi-solutions (26 tracked files)
+   Not approved - Ready for sign-off
+     2 models, 0 tools, 0 MCP servers
+     0 findings
+   Wrote trust/ (card.json, card.md, questionnaire.yml, findings.sarif)
+   Next steps
+     1. Run 'trustbom propose' to ask Trust to sign off
    ```
 
    Both models are found and no gaps remain. If a gap remains, the output
-   names it and says what to add.
+   lists it under `To resolve` and the next steps say what to add.
 
 3. **Commit and push:**
 
@@ -80,7 +86,8 @@ never fills a gap by guessing.
    git push
    ```
 
-4. **Read the pull request comment again.** Wait a minute or two, then refresh\n   the pull request page. The check runs again and updates its comment:
+4. **Read the pull request comment again.** Wait a minute or two, then refresh
+   the pull request page. The check runs again and updates its comment:
 
    ```text
    AI TrustBOM
@@ -91,18 +98,19 @@ never fills a gap by guessing.
 
    Next: Run `trustbom propose` to ask Trust to sign off.
 
-   To propose this change, run these in your branch:
+   To propose this change, run this in your branch with trustbom <version>, the version this check used (install):
 
-   npm install --global trustbom
    trustbom propose --high-risk <yes|no> --article-50 <yes|no>
 
    Replace each <yes|no> with your decision (the scanner never makes it), then commit trust/ and push.
    ```
 
    The check still fails, because nobody has signed off yet. The comment now
-   gives the exact commands for the next step. The `npm install` line installs
-   the version of `trustbom` that the check used; you installed it in
-   [Before you start](before-you-start.md), so you can skip it. Page 5 runs
+   gives the exact command for the next step and names the version of
+   `trustbom` the check used. Run `propose` with that version: a different
+   version can find different evidence, so the proposal would not match the
+   check. You installed it in [Before you start](before-you-start.md);
+   `trustbom --version` shows which you have. Page 5 runs
    `propose` with the two decisions filled in.
 
 ## What you now have

@@ -23,16 +23,15 @@ merging.
    Output:
 
    ```text
-   Wrote proposal to trust/approvals.yml (graph <64 hex characters>).
-   No changes detected; trust/card.json is up to date.
-   Wrote <repo>/trust/card.md
-   Wrote <repo>/trust/questionnaire.yml
-   Wrote <repo>/trust/findings.sarif
-   Found 2 model(s), 0 tool(s), 0 finding(s). Review <repo>/trust/card.md.
-   Status: Proposed, not approved
-   Next: Commit trust/approvals.yml and trust/card.json, open a pull request, and have a CODEOWNER other than you approve and merge it.
-   git add trust/approvals.yml trust/card.json
-   Commit them and open a pull request; a CODEOWNER other than its author approves and merges it (GitHub enforces this only after `trustbom github-rules apply`). approved_by is a claimed identity; only the merged default-branch graph is Approved and exportable.
+   Proposed trust/approvals.yml for Trust's review
+   Proposed, not approved
+     2 models, 0 tools, 0 MCP servers
+     0 findings
+   Wrote trust/ (card.md, questionnaire.yml, findings.sarif)
+   trust/card.json already matches the proposed graph.
+   Next steps
+     1. Stage the files: git add trust/approvals.yml trust/card.json
+     2. Commit them and open a pull request; a CODEOWNER other than you approves and merges it (GitHub enforces this only after 'trustbom github-rules apply')
    ```
 
    `trust/approvals.yml` now reads:
@@ -55,7 +54,10 @@ merging.
 
 2. **Commit and push**, using the `git add` line from the output. The other
    files in `trust/` are either unchanged or ignored by Git, so this is the
-   same as the comment's "commit trust/". The pull request is already open,
+   same as the comment's "commit trust/". In this tutorial `trust/card.json`
+   is already up to date (the output said so), so Git stages only
+   `trust/approvals.yml`; naming both files is harmless and is the safe habit
+   when the scan did change the record. The pull request is already open,
    so pushing updates it:
 
    **PowerShell / bash:**
@@ -66,7 +68,8 @@ merging.
    git push
    ```
 
-3. **Read the pull request comment again.** Wait a minute or two, then refresh\n   the pull request page. The check now passes, and the comment reads:
+3. **Read the pull request comment again.** Wait a minute or two, then refresh
+   the pull request page. The check now passes, and the comment reads:
 
    ```text
    AI TrustBOM
