@@ -45,7 +45,8 @@ Git and the `trustbom` command. You do not need a license key until page 7.
    such message, Actions are already on. The starter has no workflow yet;
    page 2 adds it.
 
-5. **Clone the fork** (replace `<your-owner>` with your GitHub account):
+5. **Clone the fork** (replace `<your-owner>` with the account or organization
+   that owns the fork; for a personal fork, that is your GitHub username):
 
    **PowerShell / bash:**
 

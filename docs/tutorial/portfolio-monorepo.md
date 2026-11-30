@@ -111,16 +111,17 @@ so Trust signs the moved system off again.
        manual_yml: apps/taxi-service/trust/manual.yml
    ```
 
-   Replace `.github/CODEOWNERS`, with your own GitHub account as before, so
-   that it protects the portfolio file and every system's approval file:
+   Replace `.github/CODEOWNERS`, with your GitHub username (`<your-username>`,
+   keeping the `@`) as before, so that it protects the portfolio file and
+   every system's approval file:
 
    ```text
    # Replace these example teams with your Trust and platform owners.
-   /trust/portfolio.yml @<your-owner>
-   /trust/systems/*/approvals.yml @<your-owner>
-   /.github/workflows/ai-trustbom-portfolio.yml @<your-owner>
-   /.github/workflows/portfolio.yml @<your-owner>
-   /.github/actions/trustbom/ @<your-owner>
+   /trust/portfolio.yml @<your-username>
+   /trust/systems/*/approvals.yml @<your-username>
+   /.github/workflows/ai-trustbom-portfolio.yml @<your-username>
+   /.github/workflows/portfolio.yml @<your-username>
+   /.github/actions/trustbom/ @<your-username>
    ```
 
 4. **Scan the portfolio.** [`trustbom scan --portfolio`](../cli/scan.md) scans

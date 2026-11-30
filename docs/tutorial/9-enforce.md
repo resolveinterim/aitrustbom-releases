@@ -17,9 +17,9 @@ your own fork.
    afterwards every change to `main` needs that second person:
    - In the fork, open **Settings > Collaborators**, invite the second
      account with write access, and accept the invitation from that account.
-   - In `.github/CODEOWNERS`, add the second account to the
+   - In `.github/CODEOWNERS`, add the second account's username to the
      `/trust/approvals.yml` line, for example
-     `/trust/approvals.yml @<your-owner> @<second-account>`.
+     `/trust/approvals.yml @<your-username> @<second-username>`.
    - Commit and push the change to `main`:
 
      **PowerShell / bash:**

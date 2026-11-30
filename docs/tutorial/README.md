@@ -38,7 +38,9 @@ Each page has three parts:
 Commands marked **PowerShell / bash** are the same in both shells. Output
 comes from a local run of these steps with a development build; a released
 `trustbom` prints the same text apart from version numbers. Values in
-angle brackets are placeholders: `<your-owner>` is your GitHub account,
+angle brackets are placeholders: `<your-owner>` is the GitHub account or
+organization that owns your fork, `<your-username>` is your own GitHub login
+(a person, used for reviewers in `CODEOWNERS`),
 `<repo>` is the folder of your clone, and `<12 hex characters>` is a value
 that differs in your run.
 Windows shows paths with `\` where these pages show `/`.

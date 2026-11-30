@@ -48,14 +48,18 @@ that happen on every pull request.
    glossary defines them.
 
 2. **Name the reviewer.** Open `.github/CODEOWNERS` and replace each
-   `@legal-trust @platform-security` with your own GitHub account, so the file
-   reads:
+   `@legal-trust @platform-security` with your own GitHub username, the login
+   you sign in with (shown under your profile picture), with the `@` kept.
+   Use your personal username, not the name of an organization that owns the
+   fork: a code owner must be a person or a team, and the person needs write
+   access to the repository. For example, if your username is `octocat`, each
+   line ends with `@octocat`. The file then reads:
 
    ```text
    # Replace these example teams with your Trust and platform owners.
-   /trust/approvals.yml @<your-owner>
-   /.github/workflows/ai-trustbom.yml @<your-owner>
-   /.github/actions/trustbom/ @<your-owner>
+   /trust/approvals.yml @<your-username>
+   /.github/workflows/ai-trustbom.yml @<your-username>
+   /.github/actions/trustbom/ @<your-username>
    ```
 
    In production these are your Trust team and platform owners, not the
