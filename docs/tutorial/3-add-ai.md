@@ -41,14 +41,19 @@ request is where AI TrustBOM has to catch the change and say what is needed.
    git add requirements.txt config/models.yaml
    git commit -m "Add Gemini for driver contract questions"
    git push -u origin add-gemini
-   gh pr create --fill
+   gh pr create --fill --repo <your-owner>/abingdon-taxi-solutions
    ```
 
-   `gh` prints the address of the pull request. In the browser, check that the
-   pull request is in **your fork** (`<your-owner>/abingdon-taxi-solutions`),
-   from `add-gemini` into `main`. If you open it in the browser rather than
+   `gh` prints the address of the pull request. It must start with
+   `https://github.com/<your-owner>/abingdon-taxi-solutions/pull/`. In the
+   browser, check that the pull request is in **your fork**, from `add-gemini` into `main`. If you open it in the browser rather than
    with `gh`, GitHub suggests the original repository as the base; change the
    base repository to your fork.
+
+   If `gh` reports that you do not have the correct permissions to create a
+   pull request, it is aiming at the original repository, which does not
+   accept pull requests. Run
+   `gh repo set-default <your-owner>/abingdon-taxi-solutions` and try again.
 
 3. **Read the check and the comment.** Within a minute or two the
    **AI TrustBOM / Scan and gate** check fails, and the check posts a comment
