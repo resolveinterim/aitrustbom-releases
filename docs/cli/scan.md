@@ -32,7 +32,9 @@ are always rewritten. `scan --portfolio` applies the same rule to each system.
 
 The command follows the [CLI output conventions](README.md#output). It prints
 a `Scanned` result line, the approval position (see below), the model, tool,
-MCP server and finding counts, what blocks a proposal (`To resolve`), the
+MCP server and finding counts, an `Also found` list of signals those counts
+exclude (providers known only from a package, with no model ID, and AI
+framework or MCP SDK packages), what blocks a proposal (`To resolve`), the
 directory and files it wrote, and one numbered `Next steps` list of at most
 three steps. Before [`trustbom init`](init.md) (default `trust/` output and no
 `trust/approvals.yml`), the position reads `Draft - not approved`, and the scan
@@ -119,14 +121,43 @@ trustbom scan --out trust --path "apps/service/**"
 ### Test directories are not read for models
 
 Files under a directory named `test`, `tests`, `__tests__`, `testdata`,
-`cassettes` or `fixtures` (any depth, any case; the whole directory name, so
-`contest/` or `latest/` still count) are not read for model IDs, regions,
+`cassettes`, `fixtures`, `__fixtures__` or `e2e`, or one that starts with
+`test-` or `tests-` or ends with `-test`, `-tests` or `-fixtures` (any depth,
+any case; `contest/` or `latest/` still count) are not read for model IDs, regions,
 endpoints or `provider-endpoint-suspected` findings, because recorded
 responses and test data are not evidence of what the product uses. Package
 detection, MCP configuration, evaluation gates and the other findings still
 read those files. Declare a model used only from such a directory in
 `trust/manual.yml`. This is listed under the coverage statement's method
 limits.
+
+### Model catalogs
+
+A file that names 10 or more distinct model IDs (across all providers, including
+providers whose package is absent) is treated
+as a catalog of models the product offers or knows about, not evidence of the
+model it uses. Its model IDs are not counted; the provider still comes from
+its package and raises `model-id-undeclared`, so declare the model in use in
+`trust/manual.yml`. Smaller files are read as before.
+
+### Template directories and SDK package names
+
+Package manifests and lockfiles under a directory named `templates` or
+`template` (any depth, any case) are not read: scaffolding for other projects
+is not the product's own dependency set and often holds placeholders that are
+not valid TOML or XML, so it raises no `input-unparseable` finding. Model-ID,
+region and direct-endpoint checks skip these directories too. A package
+name ending in `-sdk` (for example `@anthropic-ai/claude-agent-sdk`) is never
+read as a model ID, nor is a match inside a URL (for example the host in
+`https://openai-gpt-4-test.openai.azure.com/`).
+
+### Bicep files
+
+`*.bicep` and `*.bicepparam` files are read for OpenAI model IDs (for example
+`gpt-5.4-mini`), as for `.env.example`. A provider package is still required.
+An Azure OpenAI deployment is reported with the `openai` provider label. A
+deployment name that looks like a model ID (for example `gpt-4o-deployment`)
+is also reported as a model; correct it in `trust/manual.yml`.
 
 ### Malformed tracked inputs
 
@@ -142,8 +173,12 @@ completes and writes its artifacts. The severity is above the default
 under `not_in_scope:` in `trust/manual.yml` if it is not part of the product
 (for example a deliberately broken fixture), or Trust waives the finding by
 its ID in `trust/approvals.yml` (a waiver covers every `input-unparseable`
-finding). Files over the size limit, unreadable files, symbolic links and
-paths outside the repository still fail the scan.
+finding). Manifests, lockfiles and configuration over the size limit,
+unreadable files, symbolic links and paths outside the repository still fail
+the scan. Code files (`.js`, `.jsx`, `.ts`, `.tsx`, `.cs`) over the 1 MiB
+limit, typically bundled or vendored libraries, are skipped by the
+source-text checks (prompt logging, provider endpoints) rather than failing
+the scan.
 
 ### Declaring what the scanner cannot see
 
@@ -212,6 +247,9 @@ trustbom scan
 Scanned <repository> (12 tracked files)
 Not approved - Needs information
   0 models, 0 tools, 0 MCP servers
+  Also found (not counted above):
+    1 provider from packages only, no model ID: anthropic
+    Models set in code are not read; declare them in trust/manual.yml
   3 findings: 3 medium
 To resolve (3; --verbose shows each fix)
   [medium] model-id-undeclared: The anthropic package is present but no model ID was found in an allowlisted configuration file.
