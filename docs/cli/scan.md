@@ -45,6 +45,16 @@ copy a fingerprint into an approval by hand; [`trustbom propose`](propose.md)
 writes the proposal. Findings never fail the scan itself: only the
 [gate](gate.md) enforces policy.
 
+### Progress on large repositories
+
+Each scan phase is announced on stderr. While detection runs, a single stderr
+line is rewritten in place (for example
+`Detecting AI usage... 120 / 340 package checks`) and erased when detection
+ends, so a large repository does not look hung. It appears only when stderr is
+an interactive terminal and the `CI` environment variable is unset; with
+redirected stderr, pipes or CI nothing extra is written. It never reaches
+stdout, `card.json`, the other artifacts or the fingerprint.
+
 ### Approval status in `card.md`
 
 `card.md` has an **Approval** section above the classification. It uses the
