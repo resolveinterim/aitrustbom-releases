@@ -91,6 +91,13 @@ writes nothing, prints `license-<id>: <message>` on standard error and exits
 - **Approval refused**: no approval, a stale approval (the tip graph does not
   match `approved_graph_sha`), an unwaived finding, or a rejection. Run
   [`gate`](gate.md) for the resolution.
+- **Approved graph predates AI assets**: the approved `card.json` has
+  `schema_version` below 3, so its card would show no assets or retrieval
+  components without having assessed them. Run `trustbom scan` and commit the
+  refreshed `card.json`; if the graph hash changes (assets or stores were
+  found), merge a fresh approval to the default branch. Applies to `export`,
+  `publish` and portfolio `pack`; `answer` is not blocked. `--draft` still
+  works.
 - **Default branch cannot be proven**: run `git remote set-head origin -a`; a
   local `main` or `master` is not evidence. A shallow clone is also refused.
 - **Draft refused because the card does not match a scan of `HEAD`**: the

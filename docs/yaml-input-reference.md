@@ -142,6 +142,16 @@ omitted controls remain undeclared, not `false`.
 | `prompt_bodies_stored`, `human_send_required`, `kill_switch` | Optional mappings, each requiring boolean `value` and string `reason`. Use omission, not `value: unknown`, for an undeclared control. |
 | `article_50_copy_path` | Optional mapping requiring string `path` (repository-relative) and string `reason`. |
 | `data_handling` | List requiring string `provider`, scalar `retention`, string `training_use`, string `reason`. Optional strings `deletion_path`, `evidence_path`. Unique provider ignoring case. |
+| `ai_assets` | List requiring `kind` (`prompt` or `agent_definition`), repository-relative `path`, a 64-character hex `sha256` you computed, and `reason`. Declares an asset the scanner cannot see. If the scanner also hashed the path, its hash is kept and your entry supplies the kind and provenance. Unique paths; empty path segments are collapsed. |
+| `data_stores` | List requiring string `name` (the retrieval component, for example `pinecone`), `customer_data_indexed` (`yes`, `no` or `unknown`), `retention` (same values as `data_handling`) and `reason`; optional list `data_sources`. Unique names. A declaration clears `retrieval-undeclared` and changes the graph hash. |
+
+Prompt and agent-definition files are found by the `ai-assets` detector pack
+from tracked files and recorded by path and SHA-256 only; file content is
+never stored. The matched patterns are listed in [scan](cli/scan.md) and are
+fixed in the CLI. To exclude a matched path, list it under `not_in_scope`
+(`path` glob plus `reason`); to add a file the patterns miss, use `ai_assets`. Adding,
+removing or editing a matched file changes the graph hash and needs
+re-approval.
 
 `endpoint` must be an absolute HTTP(S) URL **without credentials, query
 or fragment**. Provider identifiers should match detected graph providers
@@ -365,7 +375,8 @@ answers:
 
 Accepted semantic collections are `system`, `models`, `tools`, `mcp_servers`,
 `data_flows`, `controls`, `eval_gates`, `eval_results`, `subprocessors`,
-`data_handling`, `findings`, `classification` and `coverage`.
+`data_handling`, `ai_assets`, `data_stores`, `findings`, `classification`
+and `coverage`.
 Keys match the graph differ's exact keys, **not JSONPath**:
 
 | Collection | Key examples / form |
@@ -377,6 +388,8 @@ Keys match the graph differ's exact keys, **not JSONPath**:
 | `data_flows` | `<class>/to_model=true` or `<class>/to_model=false` |
 | `eval_gates` | `<name>/<path>` |
 | `subprocessors`, `data_handling` | Provider identifier |
+| `ai_assets` | Repository-relative asset path |
+| `data_stores` | Data store name |
 | `findings` | `<id>/<subject-or-repository-path-or-repository>`; use the exact reported key |
 | `classification` | `high_risk`, `article_50` |
 | `coverage` | `ecosystems`, `ecosystem_manifests`, `not_in_scope`, `method_limits` |

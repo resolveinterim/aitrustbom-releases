@@ -1,7 +1,7 @@
 # How the approval is proven
 
 This is a reference page for the tutorial. It uses the precise terms that the
-tutorial pages avoid; the glossary defines
+tutorial pages avoid; the [glossary](../glossary.md) defines
 them. The authoritative rules are in
 [approving a graph in Git](../cli/propose.md#approve-a-graph-in-git) and the
 [approved export guide](../approved-export.md).

@@ -25,7 +25,7 @@ it is synthetic.
 | **Customer (the buyer)** | The taxi firm whose procurement team sends the questionnaire. On page 8 you check the published evidence as they would. |
 
 An **AI provider** (here OpenAI and Google) is the company whose model we use.
-The glossary defines every term.
+The [glossary](../glossary.md) defines every term.
 
 ## How the pages work
 

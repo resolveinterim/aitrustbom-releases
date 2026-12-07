@@ -44,13 +44,18 @@ your source code's syntax or watch network traffic.
   JavaScript/TypeScript, .NET, Java/Kotlin, Go and Rust), model IDs and provider
   endpoints in allowlisted configuration files such as `config/models.yaml`
   and `.env.example`, MCP server configuration, and evaluation workflows.
-  Each detected item cites the file and line it came from.
+  It also hashes tracked prompt and agent-definition files (path and SHA-256
+  only, never content) and flags vector stores and search indexes as
+  retrieval components. Each detected item cites the file and line it came
+  from.
 - **It cannot see** raw HTTP calls to an AI API from your code, providers
   it has no detector for, vendored or copied-in code, untracked files, or
   configuration that exists only at runtime (deployment environment
   variables, secret stores, feature flags). It also cannot see facts that
   are not in code at all, such as the deployment region, retention terms or
-  whether a human reviews the AI's output.
+  whether a human reviews the AI's output. It sees that a prompt file
+  changed, not what it says, and does not inspect what a retrieval index
+  contains or how it is chunked; declare those in `trust/manual.yml`.
 
 Declare what it cannot see in `trust/manual.yml`, with a reason; see
 [manual declarations](manual-declarations.md). Anything neither detected

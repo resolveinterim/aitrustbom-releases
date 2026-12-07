@@ -29,6 +29,9 @@ Those three fields therefore record the last graph change, not the last scan;
 the fingerprint excludes them either way. Any other difference, a missing or
 unreadable `card.json`, or a `--path` scan rewrites it. The three derived files
 are always rewritten. `scan --portfolio` applies the same rule to each system.
+In a portfolio, prompt and agent files outside every system's path (for example
+a root `AGENTS.md`) are recorded in every system's `ai_assets`, so editing one
+changes every system's graph hash.
 
 The command follows the [CLI output conventions](README.md#output). It prints
 a `Scanned` result line, the approval position (see below), the model, tool,
@@ -114,6 +117,40 @@ Arize), raise a medium `data-processor-undeclared` finding naming the party. The
 scanner never creates a subprocessor row from a dependency: declare the party
 in `trust/subprocessors.yml` (or waive the finding) and the declared row, with
 its DPA evidence, resolves it exactly like `subprocessor-undeclared`.
+
+The vector stores and search services above also appear as `data_stores` rows
+in `card.json`, with a medium `retrieval-undeclared` finding until you declare
+`data_stores:` in `trust/manual.yml` (data sources, whether customer data is
+indexed, retention). It is raised alongside `data-processor-undeclared`: the
+two ask for different declarations. Observability services are not retrieval
+rows.
+
+Prompt files (`**/*.prompt.md`, `**/*.prompt.txt`, `**/prompts/**`,
+`.github/copilot-instructions.md`, `.github/prompts/**`) and agent-definition
+files (`**/AGENTS.md`, `.github/agents/**`, `.github/instructions/**`) are recorded as
+`ai_assets` rows with a SHA-256 of their content (line endings normalised to
+LF). Content is never copied into any output. Editing one changes the graph
+hash, so the gate reports "AI asset content changed; review required" and the
+change needs re-approval. Binary or oversized matches raise an
+`ai-asset-skipped` finding. If `trust/manual.yml` declares an `ai_assets`
+`sha256` that differs from the scanned file, the scanned hash is kept and an
+info finding `ai-asset-hash-overridden` says so. A scan of a graph with matched assets or retrieval
+components produces a different `graph_sha` than before MVP+1.2 and needs
+re-approval; graphs with neither keep theirs.
+
+To stop a file being treated as a prompt or agent definition (for example a
+documentation sample under a `prompts/` folder), exclude it in
+`trust/manual.yml`:
+
+```yaml
+not_in_scope:
+  - path: docs/prompts/**
+    reason: Documentation samples, not shipped prompts.
+```
+
+An excluded path produces no `ai_assets` row and is listed in the coverage
+statement with its reason. The patterns are fixed in the CLI and cannot be
+changed; to cover a file they do not match, declare it under `ai_assets:`.
 
 ## Options
 

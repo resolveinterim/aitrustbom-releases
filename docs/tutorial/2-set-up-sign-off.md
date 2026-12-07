@@ -45,7 +45,7 @@ that happen on every pull request.
    three that matter. In one line each: `card.json` is the record the scan builds,
    `manual.yml` holds facts a person declares (page 4) and `approvals.yml`
    holds Trust's sign-off (pages 5 and 6). The
-   glossary defines them.
+   [glossary](../glossary.md) defines them.
 
 2. **Name the reviewer.** Open `.github/CODEOWNERS` and replace each
    `@legal-trust @platform-security` with your own GitHub username, the login

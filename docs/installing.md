@@ -25,6 +25,29 @@ include the line. The `tbom` command is a short alias that runs `trustbom`.
 `trustbom license` prints the license terms for the installed version. It works
 offline and needs no license.
 
+### Windows: script execution is disabled
+
+On a default Windows client the PowerShell execution policy is `Restricted`
+(check with `Get-ExecutionPolicy`), and `install.ps1` fails with "running
+scripts is disabled on this system". Either run the script for one session
+without changing the machine policy:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -BaseUrl <release-url>
+```
+
+or set the current user's policy to `RemoteSigned` (no administrator needed)
+and unblock the downloaded script:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+Unblock-File .\install.ps1
+```
+
+`install.ps1` adds the install directory to your user `PATH` (open a new
+terminal to pick it up); pass `-NoPath` to skip that. `install.sh` does not
+change `PATH`; add the directory yourself.
+
 ## Offline and mirrored installs
 
 Download the matching archive, `SHA256SUMS` and the installer script from the
