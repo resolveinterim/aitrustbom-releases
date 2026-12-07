@@ -50,10 +50,38 @@ before the approved commands: they read what GitHub holds.
 The **approved graph commit** is derived, at read time, from the default
 branch's first-parent history: the oldest commit of the latest contiguous
 run that carries the approved fingerprint. It is a **baseline** for later
-comparisons, not a decision stamp, and it is never stored. Merge commits keep
-first-parent history to one commit per merged pull request, which is why the
-tutorial merges with a merge commit and the ruleset allows merge commits
-only.
+comparisons, not a decision stamp, and it is never stored.
+
+### Why merge commits, and what about squash or rebase?
+
+AI TrustBOM asks for **merge commits only**. This is a deliberate choice, not
+a limit of Git or GitHub.
+
+- **A merge commit keeps the reviewed commits.** The pull request's last
+  commit is the one Trust reviewed and the one the check evaluated. A merge
+  commit puts that commit in the history of `main`, with the merge as the
+  single first-parent commit for the sign-off. An auditor can find the commit
+  Trust saw and the merge that made it approved.
+- **Rebase-merge rewrites the commits.** GitHub replays each commit with a new
+  hash. The commits that were reviewed and checked no longer exist on `main`,
+  and one sign-off becomes several unrelated-looking commits.
+- **Squash-merge replaces them with one new commit.** The record of the
+  reviewed commits survives only on the closed pull request, not in the
+  repository history that `trustbom` reads. The audit can still attribute the
+  squash commit to its pull request.
+- **The baseline is derived from that history.** `trustbom` reads the first-parent
+  chain of the default branch, not the pull request. One commit per merged
+  pull request keeps the chain small and the baseline unambiguous.
+
+The baseline itself resolves for squash and rebase histories. The approval
+audit does not fully support rebase: GitHub records only a rebased pull
+request's final commit as its merge commit, so an earlier commit that changed
+`approvals.yml` would be audited as a direct push. For that reason, and to
+keep the evidence simple, the ruleset allows only merge commits, and
+`trustbom github-rules check --github` reports anything else as a missing
+rule. If your team requires squash or rebase, tell us; support is a
+documented possible future change, not something to work around by relaxing the
+rule yourself.
 
 ## What the pull-request check compares
 

@@ -55,6 +55,12 @@ request is where AI TrustBOM has to catch the change and say what is needed.
    accept pull requests. Run
    `gh repo set-default <your-owner>/abingdon-taxi-solutions` and try again.
 
+   Run the commands in this order. If you push before `git commit`, the branch
+   has no new commit and GitHub offers no pull request (or reports nothing to
+   compare). Run `git status`: if it still lists `requirements.txt` and
+   `config/models.yaml` as changed, run the `git add` and `git commit` lines,
+   then `git push` again, and open the pull request.
+
 3. **Read the check and the comment.** Within a minute or two the
    **AI TrustBOM / Scan and gate** check fails, and the check posts a comment
    on the pull request. Its top part reads:

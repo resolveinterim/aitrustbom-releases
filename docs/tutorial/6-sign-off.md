@@ -29,7 +29,7 @@ of the pull request, so Git records who approved which version and when.
    nothing requires an approval yet, so skip **Approve**. Select
    **Merge pull request** with **Create a merge commit**, then confirm. Use a
    merge commit rather than squash or rebase, so `main` keeps a merge per
-   sign-off.
+   sign-off; [why](how-approval-is-proven.md#why-merge-commits-and-what-about-squash-or-rebase).
 
 3. **Update your clone and check the status:**
 
