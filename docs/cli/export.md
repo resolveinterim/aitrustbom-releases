@@ -33,6 +33,10 @@ ignores the rendered `trust/card.md`, `trust/questionnaire.yml` and
 only in `commit`, `scanned_at` and `cli_version`. After a commit that changes
 the graph, rescan before a draft export.
 
+Draft export is for a single system. `export --draft --portfolio` is not supported (the
+option is rejected as unrecognized): portfolio approval is per system, so export each system
+as a draft from its own checkout.
+
 See [approved-export.md](../approved-export.md) for the full refusal and
 watermarking rules and the CycloneDX mapping.
 

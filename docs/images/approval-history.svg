@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="476" viewBox="0 0 920 476" font-family="Segoe UI, Arial, sans-serif" font-size="14" role="img" aria-labelledby="title desc">
+<title id="title">Walking first-parent history to find the approved graph commit</title>
+<desc id="desc">Five default-branch commits, oldest to newest. M1 adds the first approval: the graph and the approval both carry fingerprint A. M2 edits the README and M3 changes only scan metadata, so both still carry A. M4 adds a model and re-approves: the graph and the approval both carry B. M5 is unrelated code and is the tip, still carrying B. The walk starts at the tip M5, which matches B, then M4, which matches B, then M3, whose graph carries A and not B, so the walk stops. The oldest commit of the matching run is M4, so the approved graph commit is M4. M1 to M3 are never reached.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="920" height="476" fill="#fff"/>
+<text x="20" y="26" font-weight="600" fill="#0f172a">Modify cycle: default branch, left to right, oldest to newest</text>
+<text x="20" y="44" font-size="12" fill="#475569">Purpose: show how each merged commit changes the graph fingerprint and the approval.</text>
+<text x="20" y="62" font-size="12" font-style="italic" fill="#475569">Why: an approval only means something if it stays tied to the exact content Trust reviewed.</text>
+<g transform="translate(0,18)">
+<text x="815" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">tip</text>
+<path d="M170,115 H198" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M350,115 H378" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M530,115 H558" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M710,115 H738" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="20" y="60" width="150" height="110" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+<text x="95" y="84" text-anchor="middle" font-weight="700" fill="#0f172a">M1</text>
+<text x="95" y="104" text-anchor="middle" font-size="12" fill="#0f172a">first approval</text>
+<text x="95" y="132" text-anchor="middle" font-size="13" fill="#0f172a">graph: A</text>
+<text x="95" y="152" text-anchor="middle" font-size="13" fill="#0f172a">approval: A</text>
+<rect x="200" y="60" width="150" height="110" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+<text x="275" y="84" text-anchor="middle" font-weight="700" fill="#0f172a">M2</text>
+<text x="275" y="104" text-anchor="middle" font-size="12" fill="#0f172a">README edit</text>
+<text x="275" y="132" text-anchor="middle" font-size="13" fill="#0f172a">graph: A</text>
+<text x="275" y="152" text-anchor="middle" font-size="13" fill="#0f172a">approval: A</text>
+<rect x="380" y="60" width="150" height="110" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+<text x="455" y="84" text-anchor="middle" font-weight="700" fill="#0f172a">M3</text>
+<text x="455" y="104" text-anchor="middle" font-size="12" fill="#0f172a">scan metadata only</text>
+<text x="455" y="132" text-anchor="middle" font-size="13" fill="#0f172a">graph: A</text>
+<text x="455" y="152" text-anchor="middle" font-size="13" fill="#0f172a">approval: A</text>
+<rect x="560" y="60" width="150" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="635" y="84" text-anchor="middle" font-weight="700" fill="#0f172a">M4</text>
+<text x="635" y="104" text-anchor="middle" font-size="12" fill="#0f172a">adds a model, re-approved</text>
+<text x="635" y="132" text-anchor="middle" font-size="13" fill="#0f172a">graph: B</text>
+<text x="635" y="152" text-anchor="middle" font-size="13" fill="#0f172a">approval: B</text>
+<rect x="740" y="60" width="150" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="815" y="84" text-anchor="middle" font-weight="700" fill="#0f172a">M5</text>
+<text x="815" y="104" text-anchor="middle" font-size="12" fill="#0f172a">unrelated code change</text>
+<text x="815" y="132" text-anchor="middle" font-size="13" fill="#0f172a">graph: B</text>
+<text x="815" y="152" text-anchor="middle" font-size="13" fill="#0f172a">approval: B</text>
+</g>
+<text x="20" y="250" font-weight="600" fill="#0f172a">Approval walk: right to left, newest to oldest</text>
+<text x="20" y="268" font-size="12" fill="#475569">Purpose: find the approved graph commit, the oldest commit of the run that matches the tip's approval.</text>
+<text x="20" y="286" font-size="12" font-style="italic" fill="#475569">Why: the tip proves the approval is current, but the walk identifies which commit began the approved graph. See "Checking the commit" below.</text>
+<g transform="translate(0,76)">
+<path d="M797,235 H653" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arw)"/>
+<path d="M617,235 H473" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arw)"/>
+<circle cx="815" cy="235" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="815" y="241" text-anchor="middle" font-weight="700" fill="#16a34a">&#10003;</text>
+<circle cx="635" cy="235" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="635" y="241" text-anchor="middle" font-weight="700" fill="#16a34a">&#10003;</text>
+<circle cx="455" cy="235" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="455" y="241" text-anchor="middle" font-weight="700" fill="#dc2626">&#10007;</text>
+<circle cx="275" cy="235" r="16" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="95" cy="235" r="16" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="815" y="270" text-anchor="middle" font-size="12" fill="#0f172a">B matches B</text>
+<text x="635" y="270" text-anchor="middle" font-size="12" fill="#0f172a">B matches B</text>
+<text x="455" y="270" text-anchor="middle" font-size="12" fill="#0f172a">graph A, not B: stop</text>
+<text x="275" y="270" text-anchor="middle" font-size="12" fill="#64748b">not reached</text>
+<text x="95" y="270" text-anchor="middle" font-size="12" fill="#64748b">not reached</text>
+<path d="M560,300 V312 H890 V300" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="890" y="334" text-anchor="end" font-weight="600" fill="#0f172a">Commits carrying the tip's approved fingerprint B</text>
+<text x="890" y="356" text-anchor="end" fill="#0f172a">Approved graph commit = M4, the oldest in the run</text>
+<text x="890" y="378" text-anchor="end" font-size="12" fill="#475569">Derived from history each time; never stored</text>
+</g>
+</svg>

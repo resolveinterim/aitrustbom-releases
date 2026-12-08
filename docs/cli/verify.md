@@ -10,7 +10,7 @@ trustbom verify [<path>] [--repo <path>]
 
 Checks a received pack. `trustbom verify <path>` is **free and fully offline**:
 buyers have no license and need none. It reads `manifest.json` from the pack
-directory (or a `manifest.json` path directly; the default path is `export`) and
+directory (or a `manifest.json` path directly; the default path is `export`, or `export/portfolio` when only a portfolio pack is there) and
 checks that every listed file is present and matches its recorded SHA-256 and
 that no undeclared file was added. Modifying, adding, or removing any file makes
 verification fail with the offending path and a nonzero exit code; an
@@ -34,7 +34,7 @@ optional Sigstore signature.
 
 | Option or argument | Meaning |
 | --- | --- |
-| `<path>` | Pack directory or `manifest.json` to verify (default `export`). |
+| `<path>` | Pack directory or `manifest.json` to verify (default `export`, or `export/portfolio` when only a portfolio pack is there). |
 | `--repo <path>` | Optional path to the repository that produced the pack (or a checkout of it) to confirm each system's approved fingerprint and derived approved graph commit match the default-branch approval it names. |
 
 ```powershell

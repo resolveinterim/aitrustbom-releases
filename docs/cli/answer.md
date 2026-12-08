@@ -24,6 +24,10 @@ citations into one row per buyer question. For sibling imports,
 `answer --from artifacts` and `publish --from artifacts` use the same verified
 approved snapshots as `pack --from artifacts`.
 
+`answer` deletes `export/manifest.json`, because adding answers changes the pack and the
+old manifest would no longer match it. Run `trustbom verify` before `answer`, and treat the
+pack as unverified afterwards.
+
 ## Options
 
 | Option | Meaning |

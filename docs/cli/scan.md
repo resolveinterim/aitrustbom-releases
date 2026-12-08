@@ -134,9 +134,10 @@ hash, so the gate reports "AI asset content changed; review required" and the
 change needs re-approval. Binary or oversized matches raise an
 `ai-asset-skipped` finding. If `trust/manual.yml` declares an `ai_assets`
 `sha256` that differs from the scanned file, the scanned hash is kept and an
-info finding `ai-asset-hash-overridden` says so. A scan of a graph with matched assets or retrieval
-components produces a different `graph_sha` than before MVP+1.2 and needs
-re-approval; graphs with neither keep theirs.
+info finding `ai-asset-hash-overridden` says so. A manual `ai_assets` path that
+Git does not track is `manual-invalid`, so a scan gives the same result on every clone. A scan whose graph gains matched assets, retrieval
+components or an `ai-asset-skipped` finding (findings are part of the hash) produces a
+different `graph_sha` than before MVP+1.2 and needs re-approval; other graphs keep theirs.
 
 To stop a file being treated as a prompt or agent definition (for example a
 documentation sample under a `prompts/` folder), exclude it in

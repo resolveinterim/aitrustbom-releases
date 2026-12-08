@@ -3,10 +3,17 @@
 ## Synopsis
 
 ```text
-trustbom gate [--baseline <path>] [--fail-on <severity>] [--portfolio] [--github-rules] [--verbose]
+trustbom gate [--baseline <path>] [--path <glob>] [--fail-on <severity>] [--portfolio] [--github-rules] [--verbose]
 ```
 
 ## Purpose
+
+The gate reads `trust/card.json` and also previews a scan of the checkout in
+memory, writing nothing. When the card's graph differs from that scan, the gate
+fails with a **stale card** blocker; run `trustbom scan` and commit the result. If
+the preview scan cannot run (for example a tracked input was deleted from the
+working tree), the gate exits 2 because it cannot show the card is fresh. For a
+card written by `scan --path <glob>`, pass the same `--path` so the preview uses the same scope. The stale-card fix then names `scan --path`; `propose` has no `--path`, so a scoped card is refreshed with a scoped `scan`.
 
 Compares the current graph against the full fingerprint recorded as
 `approved_graph_sha` in `trust/approvals.yml` (default path; override with
@@ -51,6 +58,7 @@ every pull request.
 | Option | Meaning |
 | --- | --- |
 | `--baseline <path>` | Repository-relative approval file path (default `trust/approvals.yml`). |
+| `--path <glob>` | The glob the card was scanned with (`scan --path`), so the freshness check uses the same scope. Not valid with `--portfolio`. |
 | `--fail-on <severity>` | Minimum finding severity that requires a waiver (default `medium`). |
 | `--portfolio` | Evaluate each portfolio system against its own approval. |
 | `--verbose` | Print every blocker with its fix, the full fingerprint, the semantic differences, every finding and the resolution detail. |

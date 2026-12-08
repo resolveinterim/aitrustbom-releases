@@ -73,8 +73,10 @@ CycloneDX output feeds AI-BOM tooling.
 16. [Portfolio reference](portfolio-reference.md): workflow inputs, tokens,
     permissions and CLI interfaces.
 17. [Review pack history](pack-history.md): compare approved graphs over time.
+18. [Approval and git history](approval-and-git-history.md): how the graph
+    fingerprint, the approval and the approved graph commit relate.
 
 ## Receive and verify
 
-18. [Verifying a received pack](pack-verification.md): for buyers checking a
+19. [Verifying a received pack](pack-verification.md): for buyers checking a
     vendor's pack.
