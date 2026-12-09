@@ -1,14 +1,16 @@
 # Install options
 
 The quick install is on the [install page](https://aitrustbom.com/install/):
-use npm if you already have Node.js, or a standalone installer for Windows,
-Linux or macOS. This page covers what it does not: checking an install,
+use npm if you already have Node.js, a standalone installer for Windows,
+Linux or macOS, or the .NET tool if you already have the .NET SDK. This page
+covers what it does not: checking an install,
 offline and mirrored installs, checksums, updating, uninstalling and the
 first-run warnings for unsigned binaries.
 
 You need Git. Node.js and npm are needed only
 for the npm route and for the GitHub Action that `trustbom init` writes, which
-installs the pinned `trustbom` npm package on the runner.
+installs the pinned `trustbom` npm package on the runner. The .NET SDK is needed
+only for the .NET tool route.
 
 ## Check the install
 
@@ -47,6 +49,21 @@ Unblock-File .\install.ps1
 `install.ps1` adds the install directory to your user `PATH` (open a new
 terminal to pick it up); pass `-NoPath` to skip that. `install.sh` does not
 change `PATH`; add the directory yourself.
+
+## Install with the .NET tool
+
+If you already have the .NET SDK (a version that supports the tool's target
+framework, currently .NET 10), install `trustbom` from
+[nuget.org](https://www.nuget.org/packages/trustbom):
+
+```sh
+dotnet tool install --global trustbom
+```
+
+This route needs the .NET SDK, unlike the npm and installer routes, and it
+installs only the `trustbom` command, not the `tbom` alias. Make sure the .NET
+global tools directory (`~/.dotnet/tools`) is on your `PATH`. Then run
+`trustbom --version` as above.
 
 ## Offline and mirrored installs
 
@@ -111,6 +128,8 @@ binary runs with invariant globalization. Alpine and musl are not supported.
   directory, and leave the other files there.
 - **npm:** `npm update --global trustbom` and
   `npm uninstall --global trustbom`.
+- **.NET tool:** `dotnet tool update --global trustbom` and
+  `dotnet tool uninstall --global trustbom`.
 
 Homebrew, winget and other package-manager feeds are not currently available.
 

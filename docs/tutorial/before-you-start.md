@@ -19,9 +19,9 @@ Git and the `trustbom` command. You do not need a license key until page 7.
    - A shell: PowerShell, or bash on Linux, macOS, Git Bash or WSL.
 
 2. **Install `trustbom`.** With Node.js 18 or later, use npm. Without
-   Node.js, use the
-   installer script on the [install page](https://aitrustbom.com/install/);
-   [install options](../installing.md) covers checksums and offline installs.
+   Node.js, use the .NET tool (if you have the .NET 10 SDK) or the
+   installer script; both are on the [install page](https://aitrustbom.com/install/).
+   [Install options](../installing.md) covers checksums and offline installs.
 
    **PowerShell / bash:**
 
