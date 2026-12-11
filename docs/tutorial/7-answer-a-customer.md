@@ -16,9 +16,7 @@ paid.
 1. **See the refusal.** Without a license, a paid command writes nothing.
    At a terminal it first offers to request the trial for you:
 
-   **PowerShell / bash:**
-
-   ```powershell
+   ```sh
    trustbom export
    ```
 
@@ -39,9 +37,6 @@ paid.
 2. **Request the trial.** The trial belongs to the GitHub account in your
    clone's `origin`, which is your fork
    ([owner binding](../licensing.md#owner-binding)). One trial per account:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom license request-trial --email <you@example.com>
    ```
@@ -58,16 +53,11 @@ paid.
    it stays out of your shell history. Paste the key from the email when it
    asks:
 
-   **PowerShell / bash:**
-
    ```sh
    trustbom license activate
    ```
 
    Then check the license:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom license status
    ```
@@ -85,9 +75,7 @@ paid.
    that it still matches, and writes the customer copy to `export/`. It uses
    the approved version even if you are on another branch.
 
-   **PowerShell / bash:**
-
-   ```powershell
+   ```sh
    trustbom export
    ```
 
@@ -123,9 +111,6 @@ paid.
    wording, or to see why a question stays unmatched, read
    [how answers are produced](../questionnaire-mapping.md#how-answers-are-produced)
    and [adding your own questions](../questionnaire-mapping.md#adding-your-own-questions).
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom answer --questions rfi/request.csv
    ```
@@ -168,9 +153,6 @@ paid.
    models and providers, not how each role uses the service. Each `answer`
    run replaces `export/answers.csv` and `export/unmatched.csv`, so close
    either file in Excel or any other program before re-running `answer`:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom answer --questions rfi/extra-question.csv
    ```
@@ -197,9 +179,6 @@ paid.
 
    Run the first questionnaire again before the next page, so the published
    evidence includes its answers:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom answer --questions rfi/request.csv
    ```

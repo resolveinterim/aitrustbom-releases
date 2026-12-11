@@ -9,8 +9,6 @@ request is where AI TrustBOM has to catch the change and say what is needed.
 1. **Make the change on a branch.** Drivers will ask about their contracts,
    and we answer with a Gemini model. Create a branch:
 
-   **PowerShell / bash:**
-
    ```sh
    git switch -c add-gemini
    ```
@@ -34,8 +32,6 @@ request is where AI TrustBOM has to catch the change and say what is needed.
    ```
 
 2. **Commit, push and open a pull request**, exactly as for any change:
-
-   **PowerShell / bash:**
 
    ```sh
    git add requirements.txt config/models.yaml

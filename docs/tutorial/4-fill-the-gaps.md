@@ -11,8 +11,6 @@ never fills a gap by guessing.
    both providers. In a real repository Trust writes them from the provider
    contracts and the deployment settings; here you copy them:
 
-   **PowerShell / bash:**
-
    ```sh
    mkdir trust/providers
    cp workshop/openai-provider.example trust/providers/openai.md
@@ -54,8 +52,6 @@ never fills a gap by guessing.
 2. **Bring the record up to date.** This is the step the comment's first
    item asked for. Scan, and check the result before you commit:
 
-   **PowerShell / bash:**
-
    ```sh
    git add -A
    trustbom scan
@@ -76,9 +72,17 @@ never fills a gap by guessing.
    Both models are found and no gaps remain. If a gap remains, the output
    lists it under `To resolve` and the next steps say what to add.
 
-3. **Commit and push:**
+   To see which customer questions still lack evidence before you ask Trust
+   to sign off, run the free, advisory check:
 
-   **PowerShell / bash:**
+   ```sh
+   trustbom readiness
+   ```
+
+   It writes `export/readiness/readiness.md` and `readiness.json`, and never
+   changes the record or the approval. See [readiness](../cli/readiness.md).
+
+3. **Commit and push:**
 
    ```sh
    git add -A

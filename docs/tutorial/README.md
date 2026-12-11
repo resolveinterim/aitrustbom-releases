@@ -35,7 +35,7 @@ Each page has three parts:
 - **Try it**: the commands and the output they print.
 - **What you now have**: the result, and why Trust or a customer cares.
 
-Commands marked **PowerShell / bash** are the same in both shells. Output
+Commands are the same in PowerShell and bash. Output
 comes from a local run of these steps with a development build; a released
 `trustbom` prints the same text apart from version numbers. Values in
 angle brackets are placeholders: `<your-owner>` is the GitHub account or

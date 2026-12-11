@@ -16,14 +16,13 @@ Git and the `trustbom` command. You do not need a license key until page 7.
      `gh auth login`. Pages 3, 4 and 9 use it to open pull requests and apply
      the enforcement rule. You can open pull requests in the browser instead,
      but page 9 needs `gh`.
-   - A shell: PowerShell, or bash on Linux, macOS, Git Bash or WSL.
+   - A shell: PowerShell, or bash on Linux, macOS, Git Bash or WSL. Every
+     command in the tutorial runs unchanged in either.
 
 2. **Install `trustbom`.** With Node.js 18 or later, use npm. Without
    Node.js, use the .NET tool (if you have the .NET 10 SDK) or the
    installer script; both are on the [install page](https://aitrustbom.com/install/).
    [Install options](../installing.md) covers checksums and offline installs.
-
-   **PowerShell / bash:**
 
    ```sh
    npm install --global trustbom
@@ -47,8 +46,6 @@ Git and the `trustbom` command. You do not need a license key until page 7.
 
 5. **Clone the fork** (replace `<your-owner>` with the account or organization
    that owns the fork; for a personal fork, that is your GitHub username):
-
-   **PowerShell / bash:**
 
    ```sh
    git clone https://github.com/<your-owner>/abingdon-taxi-solutions.git

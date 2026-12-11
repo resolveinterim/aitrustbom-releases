@@ -22,8 +22,6 @@ your own fork.
      `/trust/approvals.yml @<your-username> @<second-username>`.
    - Commit and push the change to `main`:
 
-     **PowerShell / bash:**
-
      ```sh
      git add .github/CODEOWNERS
      git commit -m "Add a second Trust reviewer"
@@ -38,9 +36,6 @@ your own fork.
    uses your `gh` login to create the rule that `init` wrote to
    `.github/rulesets/trustbom.json`. It shows what it will do and asks
    `Apply this ruleset (yes/no) [no]:`. Type `yes`:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom github-rules apply
    ```
@@ -56,9 +51,6 @@ your own fork.
 3. **Check what a customer's auditor would see.**
    `trustbom github-rules check --github` reads the rule back from GitHub and
    also looks at the history of every sign-off so far:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom github-rules check --github
    ```
@@ -83,7 +75,7 @@ your own fork.
    earnings, from an MCP server. Add it on a new branch and open a pull
    request:
 
-   **PowerShell / bash:** (skip `git switch main` if you are already on it)
+   Skip `git switch main` if you are already on it.
 
    ```sh
    git switch main
@@ -128,9 +120,6 @@ your own fork.
 6. **Propose the change.** The change is intended, so follow the comment's
    "when signing off" route. `propose` keeps Trust's previous two decisions
    unless you pass the options again:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom propose
    git add trust/approvals.yml trust/card.json
@@ -166,7 +155,7 @@ your own fork.
    account, open the pull request, select **Files changed > Review changes >
    Approve**, then merge it with a merge commit. Back in your clone:
 
-   **PowerShell / bash:** (skip `git switch main` if you are already on it)
+   Skip `git switch main` if you are already on it.
 
    ```sh
    git switch main

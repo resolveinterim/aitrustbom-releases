@@ -35,7 +35,8 @@ changes every system's graph hash.
 
 The command follows the [CLI output conventions](README.md#output). It prints
 a `Scanned` result line, the approval position (see below), the model, tool,
-MCP server and finding counts, an `Also found` list of signals those counts
+MCP server and finding counts (plus prompt file, agent definition and
+retrieval component counts when the repository has any), an `Also found` list of signals those counts
 exclude (providers known only from a package, with no model ID, and AI
 framework or MCP SDK packages), what blocks a proposal (`To resolve`), the
 directory and files it wrote, and one numbered `Next steps` list of at most
@@ -139,6 +140,19 @@ Git does not track is `manual-invalid`, so a scan gives the same result on every
 components or an `ai-asset-skipped` finding (findings are part of the hash) produces a
 different `graph_sha` than before MVP+1.2 and needs re-approval; other graphs keep theirs.
 
+A `prompts/` directory alone does not make source code an asset. Prompt
+matches must have a text/template extension (`.md`, `.txt`, `.prompt`,
+`.jinja`, `.jinja2`, `.j2`, or a `.prompt` suffix before the final
+extension, such as `.prompt.ts`) or a named `prompt`, `instructions` or
+`system_message` string assignment with at least 20 literal characters
+including whitespace (underscore-delimited prefixes, an optional
+`_template` suffix and Python string prefixes are supported). Version IDs
+and validation messages such as `SYSTEM_PROMPT_VERSION` or
+`PROMPT_TEXT_MESSAGE` do not qualify. The explicit Copilot instructions file remains included.
+This bounded text rule is not a source-code parser: declare other authored
+prompt layouts manually. API clients, CRUD helpers, migrations, generated
+types, re-exports and formatters are not assets merely because of their path.
+
 To stop a file being treated as a prompt or agent definition (for example a
 documentation sample under a `prompts/` folder), exclude it in
 `trust/manual.yml`:
@@ -166,18 +180,22 @@ changed; to cover a file they do not match, declare it under `ai_assets:`.
 trustbom scan --out trust --path "apps/service/**"
 ```
 
-### Test directories are not read for models
+### Test material is not used as model or prompt evidence
 
 Files under a directory named `test`, `tests`, `__tests__`, `testdata`,
 `cassettes`, `fixtures`, `__fixtures__` or `e2e`, or one that starts with
 `test-` or `tests-` or ends with `-test`, `-tests` or `-fixtures` (any depth,
-any case; `contest/` or `latest/` still count) are not read for model IDs, regions,
-endpoints or `provider-endpoint-suspected` findings, because recorded
+any case; underscore separators such as `tests_end_to_end` and
+`integration_tests` also count; `contest/` or `latest/` still count) are not read for model IDs, regions,
+endpoints, prompt/agent assets or `provider-endpoint-suspected` findings, because recorded
 responses and test data are not evidence of what the product uses. Package
 detection, MCP configuration, evaluation gates and the other findings still
 read those files. Declare a model used only from such a directory in
 `trust/manual.yml`. This is listed under the coverage statement's method
 limits.
+
+Files with a `.test` or `.spec` suffix before their extension (for example
+`formatMessages.spec.js`) are excluded from these checks too.
 
 ### Model catalogs
 
@@ -188,7 +206,23 @@ model it uses. Its model IDs are not counted; the provider still comes from
 its package and raises `model-id-undeclared`, so declare the model in use in
 `trust/manual.yml`. Smaller files are read as before.
 
+For YAML model tokens inside a mapping with `baseURL`, `base_url` or
+`endpoint`, the enclosing endpoint's known provider host takes precedence
+over the model vendor's SDK elsewhere in the repository. Nested mappings
+inherit the route; sibling routes do not. A concrete recognised model token
+and known enclosing endpoint supply the routed provider evidence without
+requiring that provider's SDK (including OpenAI-compatible routes).
+An endpoint alone still does not declare a model. Unknown or placeholder routes do not fall back to a
+vendor inferred from the model name. Declare unsupported routes manually.
+Catalog and placeholder suppression remain unchanged.
+
 ### Template directories and SDK package names
+
+First-party monorepo directories named `packages` are included. Dependency
+copies under `node_modules`, `.nuget`, `vendor`, `vendored`, `third_party`
+or `third-party` remain excluded, as do legacy NuGet-style
+`packages/<package-id>.<major>.<minor>.<patch>[-suffix]/` directories.
+Other build/environment exclusions (`bin`, `obj`, `.venv`, `venv`) are unchanged.
 
 Package manifests and lockfiles under a directory named `templates` or
 `template` (any depth, any case) are not read: scaffolding for other projects
@@ -221,12 +255,18 @@ completes and writes its artifacts. The severity is above the default
 under `not_in_scope:` in `trust/manual.yml` if it is not part of the product
 (for example a deliberately broken fixture), or Trust waives the finding by
 its ID in `trust/approvals.yml` (a waiver covers every `input-unparseable`
-finding). Manifests, lockfiles and configuration over the size limit,
-unreadable files, symbolic links and paths outside the repository still fail
-the scan. Code files (`.js`, `.jsx`, `.ts`, `.tsx`, `.cs`) over the 1 MiB
+finding). Manifests, lockfiles and configuration over the size limit
+(1 MiB, 16 MiB for lockfiles), unreadable or non-UTF-8 files and symbolic links raise the same finding, naming
+the reason, and the rest of the scan completes. When the file is a dependency manifest,
+lockfile or MCP configuration the finding is `error`; for any other unreadable input, such as a large
+catalog or API description, it is `low`, so it appears in the card and the scan summary but does not
+block the gate at the default `--fail-on medium`. A tracked file missing from the
+working tree still fails the scan. The limit bounds memory and
+scan time on hostile or generated files; the finding keeps the gap visible
+instead of reading it as "nothing found". Code files (`.js`, `.jsx`, `.ts`,
+`.tsx`, `.cs`) over the 1 MiB
 limit, typically bundled or vendored libraries, are skipped by the
-source-text checks (prompt logging, provider endpoints) rather than failing
-the scan.
+source-text checks (prompt logging, provider endpoints) rather than raising a finding.
 
 ### Declaring what the scanner cannot see
 
@@ -247,7 +287,7 @@ evaluation results have their own declarations, described in
 [manual declarations](../manual-declarations.md#declaring-subprocessors).
 
 When an allowlisted tracked config or `.env.example` contains a known provider
-API URL but no matching SDK, the scan adds an informational
+API URL but neither matching SDK evidence nor a concrete routed model, the scan adds an informational
 `provider-endpoint-suspected` finding with the host and file/line. This is
 **not** a model declaration. Trust can verify the deployment and add a
 reasoned model declaration, for example:

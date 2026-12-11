@@ -15,8 +15,6 @@ record (see the [workflow diagram](../workflow-diagram.md)).
    the files Git tracks, such as `requirements.txt` and `config/models.yaml`,
    and writes what it found to `trust/`:
 
-   **PowerShell / bash:**
-
    ```sh
    trustbom scan
    ```
@@ -82,9 +80,7 @@ record (see the [workflow diagram](../workflow-diagram.md)).
    [CycloneDX](https://cyclonedx.org/) file that other tools can read, marked
    as an internal draft:
 
-   **PowerShell / bash:**
-
-   ```powershell
+   ```sh
    trustbom export --draft --format cyclonedx
    ```
 

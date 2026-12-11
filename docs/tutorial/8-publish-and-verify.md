@@ -8,9 +8,6 @@ the customer can check that nothing was changed after Trust approved it.
 
 1. **Publish.** [`trustbom publish`](../cli/publish.md#example) builds a static
    site in `export/site/` from the approved record:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom publish
    ```
@@ -40,8 +37,6 @@ the customer can check that nothing was changed after Trust approved it.
    free and works offline. It passes only if every file still matches the
    list of checksums:
 
-   **PowerShell / bash:**
-
    ```sh
    trustbom verify export/site
    ```
@@ -67,9 +62,6 @@ the customer can check that nothing was changed after Trust approved it.
 
 3. **Verify against the repository.** With access to the repository, `--repo`
    also checks that the published record is the one approved on `main`:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom verify export/site --repo .
    ```

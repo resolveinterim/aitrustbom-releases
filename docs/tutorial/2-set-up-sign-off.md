@@ -10,8 +10,6 @@ that happen on every pull request.
 1. **Add the sign-off files.** [`trustbom init`](../cli/init.md#example)
    writes the configuration and the GitHub files and changes nothing else:
 
-   **PowerShell / bash:**
-
    ```sh
    trustbom init
    ```
@@ -76,8 +74,6 @@ that happen on every pull request.
    uncommitted edits to them. A brand-new file is not tracked until you
    `git add` it, which is why the first `git add -A` comes before the scan.
    The pull-request check scans what you commit, so it is unaffected:
-
-   **PowerShell / bash:**
 
    ```sh
    git add -A

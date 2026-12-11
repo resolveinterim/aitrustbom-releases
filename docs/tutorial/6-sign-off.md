@@ -32,9 +32,6 @@ of the pull request, so Git records who approved which version and when.
    sign-off; [why](how-approval-is-proven.md#why-merge-commits-and-what-about-squash-or-rebase).
 
 3. **Update your clone and check the status:**
-
-   **PowerShell / bash:**
-
    ```sh
    git switch main
    git pull

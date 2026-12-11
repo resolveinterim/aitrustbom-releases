@@ -13,9 +13,6 @@ merging.
    to an AI (`--article-50 yes`). At a terminal, `propose` asks the two
    questions if you leave the options out.
    [`trustbom propose`](../cli/propose.md#example):
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom propose --high-risk no --article-50 yes
    ```
@@ -59,8 +56,6 @@ merging.
    `trust/approvals.yml`; naming both files is harmless and is the safe habit
    when the scan did change the record. The pull request is already open,
    so pushing updates it:
-
-   **PowerShell / bash:**
 
    ```sh
    git add trust/approvals.yml trust/card.json

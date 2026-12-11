@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="1200" viewBox="0 0 880 1200" font-family="Segoe UI, Segoe UI Emoji, Arial, sans-serif" font-size="15" role="img" aria-labelledby="title desc">
 <title id="title">AI TrustBOM pull-request workflow</title>
-<desc id="desc">Set up once with trustbom init. A developer opens a pull request that adds or changes AI. The AI TrustBOM check fails and its comment says Not approved, Needs information, listing what changed, what is missing and whether trust/card.json is out of date. The developer fills the gaps in trust/manual.yml, scans, commits and pushes until the comment says Not approved, Ready for sign-off; if gaps remain they fill them again. The developer runs trustbom propose, commits and pushes; the first sign-off adds Trust's two decisions, --high-risk and --article-50. The check passes and the comment says Proposed, not approved. Trust, a code owner who is not the author, reviews and merges; changes requested go back to filling the gaps. Optionally, trustbom github-rules apply makes GitHub block the merge until a code owner other than the author approves. Once merged, the default branch holds the Approved version. The team shares it with the paid export, answer and publish commands; export --draft is free and watermarked. The customer checks the pack with trustbom verify, free and offline. The next AI change starts again at step 2, and the comment says Not approved (stale) until Trust signs it off again.</desc>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs><rect width="880" height="1200" fill="#fff"/>
-<path d="M300,118 V162" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,218 V262" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,318 V362" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,418 V462" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,518 V562" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,618 V662" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,718 V762" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,818 V862" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,918 V962" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
-<path d="M300,1018 V1062" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<desc id="desc">Set up once with trustbom init. A developer opens a pull request that adds or changes AI. The AI TrustBOM check fails and its comment says Not approved, Needs information, listing what changed, what is missing and whether trust/card.json is out of date. The developer fills the gaps in trust/manual.yml, scans, commits and pushes until the comment says Not approved, Ready for sign-off; optionally, trustbom readiness gives a free, advisory view of evidence gaps; if gaps remain they fill them again. The developer runs trustbom propose, commits and pushes; the first sign-off adds Trust's two decisions, --high-risk and --article-50. The check passes and the comment says Proposed, not approved. Trust, a code owner who is not the author, reviews and merges; changes requested go back to filling the gaps. Optionally, trustbom github-rules apply makes GitHub block the merge until a code owner other than the author approves. Once merged, the default branch holds the Approved version. The team shares it with the paid export, answer and publish commands; export --draft is free and watermarked. The customer checks the pack with trustbom verify, free and offline. The next AI change starts again at step 2, and the comment says Not approved (stale) until Trust signs it off again.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="arr" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs><rect width="880" height="1200" fill="#fff"/>
+<path d="M300,118 V159" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,218 V259" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,318 V359" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,418 V459" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,518 V559" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,618 V659" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,718 V759" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,818 V859" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,918 V959" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300,1018 V1059" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
 <text x="308" y="444" text-anchor="start" font-size="12" font-style="italic" fill="#475569">push</text>
 <text x="308" y="644" text-anchor="start" font-size="12" font-style="italic" fill="#475569">push</text>
 <text x="308" y="844" text-anchor="start" font-size="12" font-style="italic" fill="#475569">merged</text>
-<path d="M150,490 H110 V400 H148" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M150,490 H110 V400 H146" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
 <text x="102" y="445" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" transform="rotate(-90 102 445)">gaps remain</text>
-<path d="M150,790 H70 V380 H148" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M150,790 H70 V380 H146" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
 <text x="62" y="585" text-anchor="middle" font-size="12" font-style="italic" fill="#475569" transform="rotate(-90 62 585)">changes requested</text>
 <rect x="150" y="62" width="300" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
 <text x="300" y="85" text-anchor="middle" fill="#0f172a">📦 1. Set up once</text>
@@ -55,10 +55,13 @@
 <path d="M450,290 H600" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="600" y="238" width="260" height="104" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
 <g font-size="13" fill="#0f172a"><text x="612" y="260" font-weight="600">The comment lists</text><text x="612" y="282">• what changed, with file and line</text><text x="612" y="302">• what is missing, each with a 'Next:' step</text><text x="612" y="322">• trust/card.json if it is out of date</text></g>
+<path d="M450,390 H600" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="600" y="362" width="260" height="56" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 2"/>
+<g font-size="13" fill="#0f172a"><text x="612" y="384"><tspan font-family="Consolas, Menlo, monospace" font-size="12">trustbom readiness</tspan> (optional)</text><text x="612" y="404">free, advisory view of evidence gaps</text></g>
 <path d="M450,590 H600" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="600" y="542" width="260" height="96" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
 <g font-size="13" fill="#0f172a"><text x="612" y="564" font-weight="600">First sign-off only</text><text x="612" y="584">add Trust's two decisions:</text><text x="612" y="604" font-family="Consolas, Menlo, monospace" font-size="12">--high-risk yes|no</text><text x="612" y="624" font-family="Consolas, Menlo, monospace" font-size="12">--article-50 yes|no</text></g>
-<path d="M600,790 H452" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<path d="M600,790 H454" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
 <text x="525" y="782" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">enforces</text>
 <rect x="600" y="730" width="260" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
 <g font-size="13" fill="#0f172a"><text x="612" y="752" font-size="15">🔒 Require sign-off (optional)</text><text x="612" y="774" font-family="Consolas, Menlo, monospace" font-size="12">trustbom github-rules apply</text><text x="612" y="796">GitHub blocks the merge until a</text><text x="612" y="816">code owner other than the author</text><text x="612" y="836">approves it</text></g>

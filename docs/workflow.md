@@ -106,6 +106,8 @@ See [the GitHub Action](github-action.md).
 - A finding that cannot be fixed now can get a time-limited waiver with a
   reason, which Trust reviews with the rest of the sign-off. When it
   expires, the finding blocks again.
+- Before proposing, run `trustbom readiness` (free, advisory) to see which
+  customer questions still lack evidence. See [readiness](cli/readiness.md).
 - Commit and push. The comment updates on each push.
 
 ## 4. Propose

@@ -17,8 +17,6 @@ Do [Before you start](before-you-start.md) including the fork and the clone
 account in `origin`'s fetch address, so keep that address and send pushes to
 a local bare repository instead:
 
-**PowerShell / bash:**
-
 ```sh
 git init --bare ../abingdon-origin.git
 git remote set-url --push origin ../abingdon-origin.git
@@ -51,8 +49,6 @@ written to GitHub.
 pull-request check does. Scan first, so that it reads an up-to-date
 `trust/card.json`:
 
-**PowerShell / bash:**
-
 ```sh
 trustbom scan
 trustbom gate
@@ -80,8 +76,6 @@ there is no stale-card item: the scan you just ran brought
 
 Use a merge commit, then push `main` to the stand-in remote so that
 `origin/main` moves too:
-
-**PowerShell / bash:**
 
 ```sh
 git switch main

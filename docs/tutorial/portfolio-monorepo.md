@@ -44,9 +44,6 @@ so Trust signs the moved system off again.
 1. **Start a branch and add the portfolio files.**
    [`trustbom init --portfolio`](../cli/init.md) adds the portfolio
    membership file and workflows, and keeps every file you already have:
-
-   **PowerShell / bash:**
-
    ```sh
    git switch main
    git pull
@@ -77,9 +74,6 @@ so Trust signs the moved system off again.
 2. **Move the service.** Make the folders, then move the service's files and
    remove the single-system sign-off files and workflow that the portfolio
    replaces. The old approval stays in Git history:
-
-   **PowerShell / bash:**
-
    ```sh
    mkdir apps
    mkdir apps/taxi-service
@@ -129,8 +123,6 @@ so Trust signs the moved system off again.
    `trust/systems/<id>/`. It reads only tracked files, so add everything
    first:
 
-   **PowerShell / bash:**
-
    ```sh
    git add -A
    trustbom scan --portfolio
@@ -153,9 +145,6 @@ so Trust signs the moved system off again.
    system's own `trust/systems/taxi-service/approvals.yml`. In a portfolio,
    always pass it: without it, `propose` treats the whole repository as one
    system. The two decisions are Trust's, as on page 5:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom propose --system taxi-service --high-risk no --article-50 yes
    ```
@@ -181,8 +170,6 @@ so Trust signs the moved system off again.
 6. **Commit, open the pull request and merge it as Trust**, as on pages 5
    and 6:
 
-   **PowerShell / bash:**
-
    ```sh
    git add -A
    git commit -m "Move the service into a portfolio and propose sign-off of taxi-service"
@@ -191,9 +178,6 @@ so Trust signs the moved system off again.
    ```
 
    Review and merge it on GitHub with **Create a merge commit**. Then:
-
-   **PowerShell / bash:**
-
    ```sh
    git switch main
    git pull
@@ -219,9 +203,6 @@ so Trust signs the moved system off again.
 ### Part 2: add a second system
 
 1. **Create the dispatch assistant's folders:**
-
-   **PowerShell / bash:**
-
    ```sh
    git switch -c add-dispatch
    mkdir apps/dispatch
@@ -310,9 +291,6 @@ so Trust signs the moved system off again.
    ```
 
 3. **Scan again.** One system is new; the other did not change:
-
-   **PowerShell / bash:**
-
    ```sh
    git add -A
    trustbom scan --portfolio
@@ -344,8 +322,6 @@ so Trust signs the moved system off again.
    system against its own approval and prints a short summary per
    system:
 
-   **PowerShell / bash:**
-
    ```sh
    trustbom gate --portfolio
    ```
@@ -375,9 +351,6 @@ so Trust signs the moved system off again.
 5. **Try to build the pack too early.** `pack` renders the portfolio from
    what is approved on the default branch, and `main` has one system, not
    two. It is a paid command, so it needs the trial from page 7:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom pack
    ```
@@ -394,8 +367,6 @@ so Trust signs the moved system off again.
 6. **Propose the dispatch assistant on its own.** Trust's decisions can differ
    per system. Here the assistant only talks to staff, so Article 50 does not
    apply:
-
-   **PowerShell / bash:**
 
    ```sh
    trustbom propose --system dispatch --high-risk no --article-50 no
@@ -426,9 +397,6 @@ so Trust signs the moved system off again.
 ### Part 3: one pack, one questionnaire, one check
 
 1. **Update `main` and build the pack:**
-
-   **PowerShell / bash:**
-
    ```sh
    git switch main
    git pull
@@ -451,9 +419,6 @@ so Trust signs the moved system off again.
    `card.json`, which `pack` writes but does not list.
 
 2. **Answer the customer's questionnaire from the whole portfolio:**
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom answer --questions rfi/request.csv --portfolio
    ```
@@ -473,9 +438,6 @@ so Trust signs the moved system off again.
    person reviews the output, and the tool does not guess.
 
 3. **Check it as the customer.** The buyer needs no license and no network:
-
-   **PowerShell / bash:**
-
    ```sh
    trustbom verify export/portfolio
    ```
@@ -490,8 +452,6 @@ so Trust signs the moved system off again.
    not cover it. With a copy of the repository, `--repo .` also checks that
    each system's approved fingerprint and approved commit match the approvals
    on the default branch:
-
-   **PowerShell / bash:**
 
    ```sh
    trustbom verify export/portfolio --repo .
