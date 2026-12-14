@@ -1,6 +1,6 @@
 # AI TrustBOM releases
 
-**AI TrustBOM** is a git-native tool that keeps a cited, human-approved record of the AI in your software. It scans your repository for supported evidence of AI providers, models, frameworks and tools, adds your team's explicit declarations, and lets a designated reviewer approve the exact record through a normal Git pull request. Pull-request checks then flag relevant changes against the approved record.
+**AI TrustBOM** is a Git-based tool that keeps a cited, human-approved record of the AI in your software. It scans your repository for supported evidence of AI providers, models, frameworks and tools, adds your team's explicit declarations, and lets a designated reviewer approve the exact record through a normal GitHub pull request. Pull-request checks then flag relevant changes against the approved record.
 
 The approved record is a single source of evidence you can reuse for:
 
@@ -9,14 +9,9 @@ The approved record is a single source of evidence you can reuse for:
 
 It runs on your machine or in your own GitHub workflow; no hosted repository scanning is required. AI TrustBOM is a product of [Resolve Interim Ltd](https://resolveinterim.com).
 
-## What this repository is for
+## Try it now
 
-This repository hosts:
-
-1. **Downloadable releases** of the `trustbom` CLI (installers and checksum-verified archives for Windows, Linux and macOS).
-2. **Developer documentation, tutorials and guides** in [`docs/`](docs/README.md).
-
-It does not contain source code.
+From any Git repository: `npx trustbom scan`. No license, account or setup needed.
 
 ## Download and install
 
@@ -38,6 +33,15 @@ Otherwise use the standalone installer for your platform. See the [installation 
 - [CLI reference](docs/cli/README.md): one page per command.
 - [GitHub Action](docs/github-action.md): the generated pull-request workflow.
 - [Licensing](docs/licensing.md): free tier, 30-day trial and subscription.
+
+## What this repository is for
+
+This repository hosts:
+
+1. **Downloadable releases** of the `trustbom` CLI (installers and checksum-verified archives for Windows, Linux and macOS).
+2. **Developer documentation, tutorials and guides** in [`docs/`](docs/README.md).
+
+It does not contain source code.
 
 ## More information
 
