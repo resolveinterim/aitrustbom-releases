@@ -7,7 +7,7 @@ The approved record is a single source of evidence you can reuse for:
 - **Buyer reviews and questionnaires:** send a cited evidence pack and answer AI and security questions.
 - **Attestation and assurance:** give auditors, compliance officers and internal Security or Procurement teams a versioned, reviewable snapshot.
 
-It runs on your machine or in your own GitHub workflow; no hosted repository scanning is required. AI TrustBOM is a product of [Resolve Interim Ltd](https://resolveinterim.com).
+It runs on your machine or in your own GitHub workflow; no hosted repository scanning is required. It writes draft files under `trust/`: `card.json`, `card.md`, a `questionnaire.yml` and `findings.sarif`.
 
 ## Try it now
 
@@ -17,10 +17,16 @@ From any Git repository: `npx trustbom scan`. No license, account or setup neede
 
 Get the [latest release](https://github.com/resolveinterim/aitrustbom-releases/releases/latest), or browse [all releases](https://github.com/resolveinterim/aitrustbom-releases/releases).
 
-If you already have Node.js and npm:
+If you have Node.js and npm:
 
 ```sh
 npm install --global trustbom
+```
+
+If you have the .NET 10 SDK:
+
+```sh
+dotnet tool install --global trustbom
 ```
 
 Otherwise use the standalone installer for your platform. See the [installation guide](docs/installing.md) for offline and mirrored installs, checksums, updating and first-run warnings, or the [quick start](https://aitrustbom.com/install/).
@@ -48,3 +54,5 @@ It does not contain source code.
 - Product site and pricing: <https://aitrustbom.com>
 - Support: <support@aitrustbom.com>
 - License: see [LICENSE.txt](LICENSE.txt). AI TrustBOM is proprietary software, not open source.
+
+AI TrustBOM is a product of [Resolve Interim Ltd](https://resolveinterim.com).
